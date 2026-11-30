@@ -256,7 +256,7 @@ class UpgradeReminderTests(HookCase):
 
     def test_numeric_comparison_not_lexical(self):
         self.init_repo()
-        # 0.10.0 is newer than 0.7.0 although it sorts before it as text.
+        # 0.10.0 is newer than 0.8.0 although it sorts before it as text.
         self.write_koda_json({"version": 1, "minKodaVersion": "0.10.0"})
         text = self.context_of(self.session_start(PLUGIN_ROOT=str(PLUGIN_ROOT)))
         self.assertIn(self.COMMAND, text)

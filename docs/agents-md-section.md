@@ -63,7 +63,7 @@ first time Koda asks how changes should be built; change it through a PR.
   "version": 1,
   "mode": "local",
   "overlaps": { "preflight-vs-rs-impl_review": "rs" },
-  "minKodaVersion": "0.7.0"
+  "minKodaVersion": "0.8.0"
 }
 ```
 
