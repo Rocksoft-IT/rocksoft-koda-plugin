@@ -2,19 +2,19 @@
 # Implementation Review: Koda skill routing — Increment 1, feedback cycle 1
 
 **Plan**: context/changes/koda-skill-routing/plan.md   **Scope**: increment 1 (phases 1-2), client feedback   **Date**: 2026-11-30
-**Round**: 1   **Verdict**: NEEDS_ATTENTION   **Findings**: 3
+**Round**: 2   **Verdict**: APPROVED   **Findings**: 3
 
 Feedback (PR #15, piotrczyz): "version 0.7.0 [is] already merged into the main branch. Can you check if we should bump the version?" Jev hint `feedback_out_of_scope=no`: treated as in scope. Documentation/JSON-only diff, reviewed inline. Base: `origin/main` (c82e032).
 
 ## Verdicts
 | Dimension | Verdict |
 |---|---|
-| Plan Adherence | WARNING (plan's version target `0.7.0` is stale) |
+| Plan Adherence | PASS (plan's `0.7.0` superseded by main; adaptation recorded in fix-r1.md) |
 | Scope Discipline | PASS |
-| Safety & Quality | WARNING (F1) |
+| Safety & Quality | PASS |
 | Architecture | PASS (no `context/architecture/model.c4`) |
 | Pattern Consistency | PASS (minor bump per new capability, precedent 0.5.0 -> 0.6.0 codex-support, 0.6.0 -> 0.7.0 post-issue-flows) |
-| Success Criteria | WARNING (criterion 1.2 passes only because main carries 0.7.0, not because this increment bumped) |
+| Success Criteria | PASS |
 
 ## Evidence
 - `origin/main:.claude-plugin/plugin.json:3` is `0.7.0`; it arrived with `6980e8a feat(koda-post-issue-flows): wiring and version bump (p5)`, a different change.
@@ -30,7 +30,7 @@ Feedback (PR #15, piotrczyz): "version 0.7.0 [is] already merged into the main b
 - **Location**: .claude-plugin/plugin.json:3, .codex-plugin/plugin.json:3, README.md:119, USAGE.md:196
 - **Detail**: The client is right. The plan's bump (`0.6.0` -> `0.7.0`) was made obsolete when main took `0.7.0` for koda-post-issue-flows. This increment adds a feature (rs-skills dependency + marketplaces), so a minor bump is due: `0.7.0` -> `0.8.0`. Increment 2 (hooks, routing) ships in the same release train and needs no second bump of its own as long as it merges after this one; `0.8.0` is the version the setup guide's hooks text refers to.
 - **Fix**: Set `version` to `0.8.0` in both plugin manifests (equal values, FR constraint), `README.md` `## Wersja` (line 119) and the last line of `USAGE.md` (line 196, "w wersji `0.8.0`"). Nothing else in this increment's tree names the version outside `context/` (checked: `docs/client-setup.md`, marketplaces, `skills/` carry none; `skills/rs-feature/references/issue-template.md:136` `rs-feature 0.2.0` is the skill's own version, unrelated).
-- **Decision**: FIXED (e99bceb)
+- **Decision**: FIXED (e99bceb) — verified r2
 
 ### F2 — `context/` text of this change names 0.7.0 as the target
 - **Severity**: OBSERVATION
@@ -56,5 +56,6 @@ Feedback (PR #15, piotrczyz): "version 0.7.0 [is] already merged into the main b
 - **Fix**: for the caller: propagate in increment 2 as items 1-3.
 - **Decision**: ACCEPT — outside this increment's scope; recorded so the orchestrator can propagate.
 
-## Round 1 summary
-One FIX (F1). `next: rs-implement koda-skill-routing increment 1 --from-review <this report>`. After the fix, criterion 1.2 should be re-read as "manifests, README and USAGE all say 0.8.0 and agree".
+## Round 2
+Re-review of fix e99bceb (read `reviews/fix-r1.md` and the commit diff). The diff touches exactly the four files named in F1 (both manifests `0.8.0`, README.md:119, USAGE.md:196) plus `fix-r1.md`; no ACCEPT finding touched. Re-run: four JSON files parse (PASS); both manifests `0.8.0` and equal (PASS); `grep 0.7.0` outside `context/` returns nothing (PASS); `git diff --quiet origin/main...HEAD -- skills .mcp.json docs/flow-contract.md` (PASS). No suite or build exists. F2 and F3 stay ACCEPT; F3's list is for propagation into increment 2. Criterion 1.2 is read as "manifests, README and USAGE agree", now `0.8.0`.
+`next: rs-archive` is not due: increment 2 is still pending.
