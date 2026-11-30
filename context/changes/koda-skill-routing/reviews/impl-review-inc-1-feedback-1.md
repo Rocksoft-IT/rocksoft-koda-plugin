@@ -30,7 +30,7 @@ Feedback (PR #15, piotrczyz): "version 0.7.0 [is] already merged into the main b
 - **Location**: .claude-plugin/plugin.json:3, .codex-plugin/plugin.json:3, README.md:119, USAGE.md:196
 - **Detail**: The client is right. The plan's bump (`0.6.0` -> `0.7.0`) was made obsolete when main took `0.7.0` for koda-post-issue-flows. This increment adds a feature (rs-skills dependency + marketplaces), so a minor bump is due: `0.7.0` -> `0.8.0`. Increment 2 (hooks, routing) ships in the same release train and needs no second bump of its own as long as it merges after this one; `0.8.0` is the version the setup guide's hooks text refers to.
 - **Fix**: Set `version` to `0.8.0` in both plugin manifests (equal values, FR constraint), `README.md` `## Wersja` (line 119) and the last line of `USAGE.md` (line 196, "w wersji `0.8.0`"). Nothing else in this increment's tree names the version outside `context/` (checked: `docs/client-setup.md`, marketplaces, `skills/` carry none; `skills/rs-feature/references/issue-template.md:136` `rs-feature 0.2.0` is the skill's own version, unrelated).
-- **Decision**: FIX — one unambiguous edit set; touches manifests, so it cannot be a review-time prose fix.
+- **Decision**: FIXED (e99bceb)
 
 ### F2 — `context/` text of this change names 0.7.0 as the target
 - **Severity**: OBSERVATION
