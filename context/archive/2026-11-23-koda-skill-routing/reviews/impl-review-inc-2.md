@@ -74,3 +74,13 @@ Manual rows are `[ ]` in Progress, so no blind signing. Diff evidence exists for
 - `decision-to-verify`: Codex CLI support for plugin hooks is unconfirmed; fallback is desktop-only routing.
 - `out-of-plan-files`: `hooks/.gitignore`.
 - `manual-pending`: 3.7, 3.8, 4.4, 5.4, 5.5, 5.6, 6.5 (and 1.6, 1.7, 2.3 from increment 1).
+
+## Round 2 (re-review after merging increment 1's feedback round, 2026-11-30)
+
+Scope: merge commit 4c98220 and follow-up 65bba1b only. Verdict stays APPROVED; no new findings.
+
+- Conflict resolution: `context/changes/koda-skill-routing` does not exist; the archived folder holds change.md (`status: archived`), plan.md (both increments `done`), plan-brief.md and reviews/ with the increment-1 files (feedback-inc-1-1.md, fix-r1.md, impl-review-inc-1.md, impl-review-inc-1-feedback-1.md) next to impl-review-inc-2.md and pr-summary.md. No conflict markers anywhere.
+- Version: `0.8.0` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, README.md:135, USAGE.md:209 and the `minKodaVersion` example in docs/agents-md-section.md:66; the test comment (0.10.0 vs 0.8.0) agrees. Main carries 0.7.0, so 0.8.0 is a real bump. The marketplace files pin no plugin version. README/USAGE keep increment 2's routing and hooks content and main's text.
+- Hook suite: `TMPDIR=$HOME/tmp-koda-tests python3 -m unittest discover -s hooks/tests` -> 57 tests, OK (directory removed afterwards).
+- Note (OBSERVATION, ACCEPT): F3 above still says "0.7.0 release"; historical wording in an archived report, the release is now 0.8.0. The `rs-skills--v3.2.0` tag guard is unchanged.
+- pr-summary.md not rewritten: what the client sees did not change.
