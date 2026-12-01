@@ -35,7 +35,7 @@ The version bump is a separate stacked increment, because FR-008 forbids it befo
 ## Increments
 | # | Name | Phases | Depends on | User-visible | Status | PR |
 |---|---|---|---|---|---|---|
-| 1 | Hide-rs-result module, toggle, docs | 1-2 | — | yes | in-progress | — |
+| 1 | Hide-rs-result module, toggle, docs | 1-2 | — | yes | done | — |
 | 2 | Release gate and version bump to 0.8.0 | 3 | 1 | yes | pending | — |
 
 ## Critical Implementation Details
