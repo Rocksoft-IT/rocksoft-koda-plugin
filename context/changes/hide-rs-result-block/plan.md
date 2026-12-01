@@ -152,10 +152,10 @@ The scanner runs only when the text contains a triple backtick; one pass over th
 
 ### Phase 3: Release gate and version bump
 #### Automated
-- [ ] 3.1 `python3 -c "import json;a=json.load(open('.claude-plugin/plugin.json'))['version'];b=json.load(open('.codex-plugin/plugin.json'))['version'];assert a==b=='0.8.0'"`
-- [ ] 3.2 `grep -q '^`0.8.0`$' README.md && grep -q 'wersji `0.8.0`' USAGE.md && ! grep -rq '0\.7\.0' README.md USAGE.md .claude-plugin .codex-plugin`
-- [ ] 3.3 `claude plugin validate .` passes and `claude plugin test .` passes
-- [ ] 3.4 `git diff --quiet feat/hide-rs-result-block/1 -- hooks types tests .mcp.json skills docs/flow-contract.md`
+- [x] 3.1 `python3 -c "import json;a=json.load(open('.claude-plugin/plugin.json'))['version'];b=json.load(open('.codex-plugin/plugin.json'))['version'];assert a==b=='0.8.0'"`
+- [x] 3.2 `grep -q '^`0.8.0`$' README.md && grep -q 'wersji `0.8.0`' USAGE.md && ! grep -rq '0\.7\.0' README.md USAGE.md .claude-plugin .codex-plugin`
+- [x] 3.3 `claude plugin validate .` passes and `claude plugin test .` passes
+- [x] 3.4 `git diff --quiet feat/hide-rs-result-block/1 -- hooks types tests .mcp.json skills docs/flow-contract.md`
 #### Manual
 - [ ] 3.5 Release gate (AC-06): with the plugin installed from the marketplace on a clean Claude Code, `/rs-result` exists, the block is hidden (AC-01), and `rs-feature`, `rs-status` and the MCP connector work with no new sign-in steps; if any of this fails, do not merge this PR and report instead of releasing
 - [ ] 3.6 Other hosts (AC-08): in Claude Desktop chat and in Codex, installation and `rs-feature`/`rs-status` work as today with the module ignored; record the result in the PR (or under open questions if not verified)
