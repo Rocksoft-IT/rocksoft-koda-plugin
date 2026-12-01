@@ -143,10 +143,10 @@ The scanner runs only when the text contains a triple backtick; one pass over th
 
 ### Phase 2: Documentation
 #### Automated
-- [x] 2.1 `grep -q '/rs-result' README.md && grep -q 'hooks/' README.md && grep -q 'types/' README.md`
-- [x] 2.2 `grep -q 'register.tsx' context/foundation/tech-stack.md && grep -q 'claude plugin test' context/foundation/tech-stack.md && grep -q 'claude plugin validate' context/foundation/tech-stack.md`
-- [x] 2.3 `grep -q '^`0.7.0`$' README.md`
-- [x] 2.4 `git diff --quiet main -- .mcp.json skills docs/flow-contract.md USAGE.md`
+- [x] 2.1 `grep -q '/rs-result' README.md && grep -q 'hooks/' README.md && grep -q 'types/' README.md` — 552fc96
+- [x] 2.2 `grep -q 'register.tsx' context/foundation/tech-stack.md && grep -q 'claude plugin test' context/foundation/tech-stack.md && grep -q 'claude plugin validate' context/foundation/tech-stack.md` — 552fc96
+- [x] 2.3 `grep -q '^`0.7.0`$' README.md` — 552fc96
+- [x] 2.4 `git diff --quiet main -- .mcp.json skills docs/flow-contract.md USAGE.md` — 552fc96
 #### Manual
 - [ ] 2.5 A reader of the README finds what is hidden, that it is local and display-only, and how to use `/rs-result`
 
