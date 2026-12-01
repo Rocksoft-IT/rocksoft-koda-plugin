@@ -1,15 +1,12 @@
 <!-- preview-link -->
 
-**What this delivers:** When you run Koda skills in Claude Code on your own computer, replies no longer end with the technical `rs-result` data block. You still see the answer text and the `Status:` line. If a step is blocked or is asking you a question, the block stays visible so nothing is missed. A new `/rs-result` command shows or hides the block (hidden by default) and tells you which mode is on.
+**What this delivers:** This is the release step for the feature that hides the technical `rs-result` data block in local Claude Code sessions: it raises the plugin version from 0.7.0 to 0.8.0 so that installed clients pick the feature up. It builds on the previous part and is released after it.
 
-Only what is drawn on your screen changes; what is stored, what the assistant receives, automated runs, Codex and Claude chat behave exactly as before. The version number is not raised in this part; that is a separate step released only after an install check.
-
-**To check by hand (local Claude Code session started with `claude --plugin-dir .`):**
-1. Run a Koda skill that ends with a `ready` result: text and `Status:` show, no JSON block.
-2. View a `blocked` result or one with open questions: the block stays visible.
-3. Type `/rs-result`: the block appears and the message says "shown"; type it again: hidden again.
-
-**Status:** Ready to merge once you have checked it in a local Claude Code session.
+**Your decision is needed on:**
+- Do not merge this part until you have installed the plugin from the marketplace on a clean Claude Code and confirmed that the `/rs-result` command exists, the block is hidden, and `rs-feature`, `rs-status` and the connector work with no new sign-in steps. If anything fails, leave it unmerged and the version stays 0.7.0.
+- Please also try installation and `rs-feature`/`rs-status` in Claude Desktop chat and in Codex (they should work as before and ignore the new feature) and note the result here.
 
 ## QA brief (for the preview check)
-- **Applies to browser QA:** no (a local Claude Code terminal feature, nothing renders in a browser)
+- **Applies to browser QA:** no (a version change for a local Claude Code plugin, nothing renders in a browser)
+
+**Status:** Not ready: waiting for the install check described above.
