@@ -36,7 +36,7 @@ The version bump is a separate stacked increment, because FR-008 forbids it befo
 | # | Name | Phases | Depends on | User-visible | Status | PR |
 |---|---|---|---|---|---|---|
 | 1 | Hide-rs-result module, toggle, docs | 1-2 | — | yes | done | — |
-| 2 | Release gate and version bump to 0.8.0 | 3 | 1 | yes | in-progress | — |
+| 2 | Release gate and version bump to 0.8.0 | 3 | 1 | yes | done | — |
 
 ## Critical Implementation Details
 - **Release gate (FR-008, AC-06).** The Manual rows 3.5 and 3.6 are the gate; the Automated rows 3.1-3.4 only check the bump is consistent. rs-implement cannot verify Manual rows, so they stay `[ ]` and surface as `manual-pending`; the gate is enforced by the human: merge increment 2's PR only after AC-06 passed, and if it fails stop and report instead (the bump then stays unmerged and the version stays 0.7.0).
