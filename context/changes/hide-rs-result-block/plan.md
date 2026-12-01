@@ -132,12 +132,12 @@ The scanner runs only when the text contains a triple backtick; one pass over th
 
 ### Phase 1: Module, types and tests
 #### Automated
-- [ ] 1.1 `test -f hooks/hooks.json && test -f hooks/register.tsx && test -f types/index.d.ts && test -f tests/register.test.tsx`
-- [ ] 1.2 `python3 -c "import json;assert json.load(open('hooks/hooks.json'))['modules']==['./register.tsx']"`
-- [ ] 1.3 `python3 -c "import json;assert json.load(open('.claude-plugin/plugin.json'))['types']=='./types/index.d.ts'"`
-- [ ] 1.4 `claude plugin validate .` passes
-- [ ] 1.5 `claude plugin test .` passes, covering all eleven behaviours listed for tests/register.test.tsx
-- [ ] 1.6 `git diff --quiet main -- .mcp.json skills docs/flow-contract.md .codex-plugin .agents .claude-plugin/marketplace.json`
+- [x] 1.1 `test -f hooks/hooks.json && test -f hooks/register.tsx && test -f types/index.d.ts && test -f tests/register.test.tsx`
+- [x] 1.2 `python3 -c "import json;assert json.load(open('hooks/hooks.json'))['modules']==['./register.tsx']"`
+- [x] 1.3 `python3 -c "import json;assert json.load(open('.claude-plugin/plugin.json'))['types']=='./types/index.d.ts'"`
+- [x] 1.4 `claude plugin validate .` passes
+- [x] 1.5 `claude plugin test .` passes, covering all eleven behaviours listed for tests/register.test.tsx
+- [x] 1.6 `git diff --quiet main -- .mcp.json skills docs/flow-contract.md .codex-plugin .agents .claude-plugin/marketplace.json`
 #### Manual
 - [ ] 1.7 In a local interactive session started with `claude --plugin-dir .`, a skill reply ending in a `ready` block shows the text and `Status:` without the block, a `blocked` block stays visible, and `/rs-result` toggles it (AC-01, AC-02, AC-07)
 
