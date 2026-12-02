@@ -1,7 +1,7 @@
 ---
 change_id: rs-result-hidden-in-desktop-app
 title: Hide the rs-result block in the Claude desktop app too
-status: planned
+status: implementing
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null

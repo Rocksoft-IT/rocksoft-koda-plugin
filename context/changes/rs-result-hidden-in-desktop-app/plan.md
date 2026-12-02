@@ -110,12 +110,12 @@ Unit tests through `claude plugin test .` (the `claude-code/testing` kit with a 
 
 ### Phase 1: Module without the gate, wider fences, tests
 #### Automated
-- [ ] 1.1 `claude plugin test .` passes with 12 tests and 0 failures
-- [ ] 1.2 `claude plugin validate .` passes
-- [ ] 1.3 `! grep -qE 'isLocal|isInteractive|surface' hooks/register.tsx`
-- [ ] 1.4 `! grep -q 'never started' tests/register.test.tsx && ! grep -q 'SDK session' tests/register.test.tsx`
-- [ ] 1.5 The three new tests fail against the 0.8.0 module (`git show main:hooks/register.tsx`) and pass with the fix
-- [ ] 1.6 `git diff --quiet main -- hooks/hooks.json types .mcp.json skills docs/flow-contract.md`
+- [x] 1.1 `claude plugin test .` passes with 12 tests and 0 failures
+- [x] 1.2 `claude plugin validate .` passes
+- [x] 1.3 `! grep -qE 'isLocal|isInteractive|surface' hooks/register.tsx`
+- [x] 1.4 `! grep -q 'never started' tests/register.test.tsx && ! grep -q 'SDK session' tests/register.test.tsx`
+- [x] 1.5 The three new tests fail against the 0.8.0 module (`git show main:hooks/register.tsx`) and pass with the fix
+- [x] 1.6 `git diff --quiet main -- hooks/hooks.json types .mcp.json skills docs/flow-contract.md`
 #### Manual
 - [ ] 1.7 In a session started like the desktop app, the block is hidden under every fence variant and `/rs-result` exists and toggles (AC-01, AC-03)
 
