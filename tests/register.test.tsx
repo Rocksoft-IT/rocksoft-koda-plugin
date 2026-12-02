@@ -4,7 +4,9 @@ type Hook = (...args: any[]) => unknown
 
 // Boots the module under test beneath a stand-in terminal: returns what the
 // transcript would draw for a given assistant text, and the command runner.
-async function boot($: any, on: (pattern: string, handler: Hook) => unknown, opts: { start?: boolean; interactive?: boolean } = {}) {
+// The session starts the way the desktop app starts it (no surface, not
+// interactive); the surface arrives later, on each render.
+async function boot($: any, on: (pattern: string, handler: Hook) => unknown) {
   let drawn: string | undefined
   on('session.start', (_$: any, e: any) => e)
   on('command.register', () => ({ value: undefined }))
@@ -13,13 +15,11 @@ async function boot($: any, on: (pattern: string, handler: Hook) => unknown, opt
     const { Text } = h$.ui.resolve(e)
     return <Text>{e.props.text}</Text>
   })
-  if (opts.start !== false) {
-    await $.session.start({ cwd: '/tmp', isInteractive: opts.interactive ?? true, surface: opts.interactive === false ? null : 'terminal' })
-  }
+  await $.session.start({ cwd: '/tmp', isInteractive: false, surface: null })
   return {
-    draw: async (text: string, props: Record<string, unknown> = {}) => {
+    draw: async (text: string, props: Record<string, unknown> = {}, surface = 'terminal') => {
       drawn = undefined
-      await $.ui.render({ component: 'AssistantMessage', props: { text, ...props } })
+      await $.ui.render({ component: 'AssistantMessage', surface, props: { text, ...props } })
       return drawn
     },
     toggle: async () => (await $.command.run({ command: 'rs-result' })) as { text: string },
@@ -27,6 +27,11 @@ async function boot($: any, on: (pattern: string, handler: Hook) => unknown, opt
 }
 
 const READY = '{\n  "skill": "rs-implement",\n  "status": "ready",\n  "questions": []\n}'
+const FAILING =
+  '{"skill":"rs-orchestrator","status":"ready","change":"azure-shared-layer","path":"full","issue":null,\n' +
+  ' "increments":[],\n "client_note":"Wspólna warstwa Azure jest zmergowana.",\n "next":null,\n' +
+  ' "guards":[{"kind":"decision-to-verify","items":["#359: osobna aplikacja GitHub (zalecana)"]}],\n' +
+  ' "questions":[],\n "decisions":{"auto":0,"consult":0,"escalated":0}}'
 const reply = (block: string) => `Done.\n\n${block}\nStatus: ready`
 const fenced = (body: string, info = 'json rs-result') => '```' + info + '\n' + body + '\n```'
 
@@ -85,16 +90,31 @@ test('keeps JSON with a status but no rs-* skill', async ($, on) => {
   expect(await t.draw(text)).toBe(text)
 })
 
-test('leaves every block untouched in a -p / SDK session', async ($, on) => {
-  const t = await boot($, on, { interactive: false })
-  const text = reply(fenced(READY))
-  expect(await t.draw(text)).toBe(text)
+test('hides the block on every surface, leaving the text and the Status line', async ($, on) => {
+  const t = await boot($, on)
+  const text = `Wynik.\n\nPodsumowanie: gotowe.\n\n${fenced(FAILING)}\nStatus: ready`
+  for (const surface of ['terminal', 'desktop', 'vscode', 'mobile']) {
+    expect(await t.draw(text, {}, surface)).toBe('Wynik.\n\nPodsumowanie: gotowe.\n\nStatus: ready')
+  }
 })
 
-test('hides nothing in a session that never started', async ($, on) => {
-  const t = await boot($, on, { start: false })
-  const text = reply(fenced(READY))
-  expect(await t.draw(text)).toBe(text)
+test('hides the block whichever fence the model writes', async ($, on) => {
+  const t = await boot($, on)
+  for (const info of ['json rs-result', 'json', 'rs-result', '']) {
+    expect(await t.draw(reply(fenced(FAILING, info)))).toBe('Done.\n\nStatus: ready')
+  }
+})
+
+test('keeps other code blocks whole and shows an unclosed bare fence', async ($, on) => {
+  const t = await boot($, on)
+  const py = fenced('print("hi")', 'python')
+  const bare = fenced('npm install\nnpm test', '')
+  const trap = fenced('{"skill": "rs-x", "status": "ok"}', 'python')
+  const text = `Steps:\n${py}\n${bare}\n${trap}\n${fenced(FAILING, '')}\nStatus: ready`
+  expect(await t.draw(text)).toBe(`Steps:\n${py}\n${bare}\n${trap}\nStatus: ready`)
+  for (const open of ['Done.\n\n```', 'Done.\n\n```\n{', 'Done.\n\n```\nnpm ins']) {
+    expect(await t.draw(open)).toBe(open)
+  }
 })
 
 test('keeps a blocked block and a block with open questions visible', async ($, on) => {

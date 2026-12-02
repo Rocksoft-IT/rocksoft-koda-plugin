@@ -3,17 +3,22 @@ import type { Register } from 'claude-code'
 
 const isShown = atom({ plugin: 'rocksoft-koda', key: 'isShown' } as const, false)
 
-const FENCE_OPEN = /^\s*```\s*json[c5]?(?:\s+(\S.*?))?\s*$/i
+// Any fence: ```lang info.
+const FENCE_OPEN = /^\s*```\s*([^\s`]*)\s*(.*?)\s*$/
 const FENCE_CLOSE = /^\s*```\s*$/
+
+// Only a fence with no language, a JSON one, or one named rs-result can be an
+// rs-result; every other fence is kept whole.
+const CANDIDATE_LANG = /^(|json[c5]?|rs-result)$/i
 
 const hasKey = (body: string, key: string): boolean =>
   new RegExp(`"${key}"\\s*:`).test(body)
 
-const isNamedRsResult = (info: string | undefined): boolean =>
-  /(^|\s)rs-result(\s|$)/i.test(info ?? '')
+const isNamedRsResult = (lang: string, rest: string): boolean =>
+  /(^|\s)rs-result(\s|$)/i.test(`${lang} ${rest}`)
 
-const isRsResult = (info: string | undefined, body: string): boolean =>
-  (isNamedRsResult(info) ||
+const isRsResult = (lang: string, rest: string, body: string): boolean =>
+  (isNamedRsResult(lang, rest) ||
     (/"skill"\s*:\s*"rs-/.test(body) && hasKey(body, 'status'))) &&
   !needsClient(body)
 
@@ -24,11 +29,13 @@ function needsClient(body: string): boolean {
   )
 }
 
-const looksLikeRsResultSoFar = (info: string | undefined, body: string): boolean =>
-  isNamedRsResult(info) ||
+// An unclosed fence (a reply still streaming) is hidden while it could still
+// turn out to be an rs-result; an empty bare fence is not.
+const looksLikeRsResultSoFar = (lang: string, rest: string, body: string): boolean =>
+  isNamedRsResult(lang, rest) ||
   hasKey(body, 'skill') ||
   hasKey(body, 'status') ||
-  /^[\s{]*$/.test(body)
+  (/^json/i.test(lang) && /^[\s{]*$/.test(body))
 
 export const clean = (text: string): string => {
   if (!text.includes('```')) return text
@@ -38,7 +45,8 @@ export const clean = (text: string): string => {
   for (let i = 0; i < lines.length; i++) {
     const open = FENCE_OPEN.exec(lines[i] ?? '')
     if (open === null) { kept.push(lines[i] ?? ''); continue }
-    const info = open[1]
+    const lang = open[1] ?? ''
+    const rest = open[2] ?? ''
     let close = -1
     for (let j = i + 1; j < lines.length; j++) {
       if (FENCE_CLOSE.test(lines[j] ?? '')) { close = j; break }
@@ -46,8 +54,13 @@ export const clean = (text: string): string => {
     const end = close === -1 ? lines.length : close
     const body = lines.slice(i + 1, end).join('\n')
     const isHidden =
-      close === -1 ? looksLikeRsResultSoFar(info, body) : isRsResult(info, body)
+      CANDIDATE_LANG.test(lang) &&
+      (close === -1
+        ? looksLikeRsResultSoFar(lang, rest, body)
+        : isRsResult(lang, rest, body))
     if (!isHidden) {
+      // Any other block: keep it whole and skip past it so its closing fence
+      // is never read as an opening one.
       kept.push(...lines.slice(i, close === -1 ? lines.length : close + 1))
       i = end
       continue
@@ -60,16 +73,13 @@ export const clean = (text: string): string => {
 }
 
 export const register: Register = on => {
-  let isLocal = false // local interactive sessions only; -p/SDK do nothing
-
+  // No gate on the session: ui.render fires only where something draws, so a
+  // -p or SDK run never reaches it and its output keeps the block.
   on('session.start', async ($, e, next) => {
-    isLocal = e.isInteractive && e.surface !== null
-    if (isLocal) {
-      await $.command.register({
-        name: 'rs-result',
-        description: 'Show or hide the rs-result JSON block in replies',
-      })
-    }
+    await $.command.register({
+      name: 'rs-result',
+      description: 'Show or hide the rs-result JSON block in replies',
+    })
     return next(e)
   })
 
@@ -84,7 +94,7 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
-    if (!isLocal || e.props.isSummary || (await read($, isShown))) return next(e)
+    if (e.props.isSummary || (await read($, isShown))) return next(e)
     const text = clean(e.props.text)
     if (text === e.props.text) return next(e)
     return next({ ...e, props: { ...e.props, text } })
