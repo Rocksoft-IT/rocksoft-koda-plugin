@@ -121,11 +121,11 @@ Unit tests through `claude plugin test .` (the `claude-code/testing` kit with a 
 
 ### Phase 2: Docs wording and release 0.8.1
 #### Automated
-- [x] 2.1 `python3 -c "import json;a=json.load(open('.claude-plugin/plugin.json'))['version'];b=json.load(open('.codex-plugin/plugin.json'))['version'];assert a==b=='0.8.1'"`
-- [x] 2.2 `grep -q '^`0.8.1`$' README.md && grep -q 'wersji `0.8.1`' USAGE.md && ! grep -rq '0\.8\.0' README.md USAGE.md .claude-plugin .codex-plugin`
-- [x] 2.3 `! grep -qE 'lokalnej, interaktywnej|tylko Claude Code' README.md && ! grep -q 'in local sessions' context/foundation/tech-stack.md`
-- [x] 2.4 `claude plugin validate .` passes and `claude plugin test .` passes
-- [x] 2.5 `git diff --quiet main -- hooks/hooks.json types .mcp.json skills docs/flow-contract.md`
+- [x] 2.1 `python3 -c "import json;a=json.load(open('.claude-plugin/plugin.json'))['version'];b=json.load(open('.codex-plugin/plugin.json'))['version'];assert a==b=='0.8.1'"` — 36af26c
+- [x] 2.2 `grep -q '^`0.8.1`$' README.md && grep -q 'wersji `0.8.1`' USAGE.md && ! grep -rq '0\.8\.0' README.md USAGE.md .claude-plugin .codex-plugin` — 36af26c
+- [x] 2.3 `! grep -qE 'lokalnej, interaktywnej|tylko Claude Code' README.md && ! grep -q 'in local sessions' context/foundation/tech-stack.md` — 36af26c
+- [x] 2.4 `claude plugin validate .` passes and `claude plugin test .` passes — 36af26c
+- [x] 2.5 `git diff --quiet main -- hooks/hooks.json types .mcp.json skills docs/flow-contract.md` — 36af26c
 #### Manual
 - [ ] 2.6 AC-05: a real `claude -p` / SDK run with the plugin installed prints the full block and `Status:` line, identical to a run without the plugin
 - [ ] 2.7 AC-06: the plugin installs from the marketplace at 0.8.1 and `/rs-result` exists
