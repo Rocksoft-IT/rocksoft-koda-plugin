@@ -10,7 +10,7 @@ source: detected-from-cwd
 
 ## Languages & Runtimes
 - TypeScript/TSX for the Claude Code hooks module that hides the `rs-result`
-  JSON block in local sessions (`hooks/hooks.json`, `hooks/register.tsx`,
+  JSON block wherever a surface draws (terminal, desktop app, editor) (`hooks/hooks.json`, `hooks/register.tsx`,
   `types/index.d.ts`, `tests/register.test.tsx`); it runs inside Claude Code,
   so there is no compile step, package manager or lockfile. Everything else is
   Markdown skill definitions (`skills/rs-feature/SKILL.md`) and JSON

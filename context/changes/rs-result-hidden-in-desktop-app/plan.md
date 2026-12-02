@@ -110,22 +110,22 @@ Unit tests through `claude plugin test .` (the `claude-code/testing` kit with a 
 
 ### Phase 1: Module without the gate, wider fences, tests
 #### Automated
-- [x] 1.1 `claude plugin test .` passes with 12 tests and 0 failures
-- [x] 1.2 `claude plugin validate .` passes
-- [x] 1.3 `! grep -qE 'isLocal|isInteractive|surface' hooks/register.tsx`
-- [x] 1.4 `! grep -q 'never started' tests/register.test.tsx && ! grep -q 'SDK session' tests/register.test.tsx`
-- [x] 1.5 The three new tests fail against the 0.8.0 module (`git show main:hooks/register.tsx`) and pass with the fix
-- [x] 1.6 `git diff --quiet main -- hooks/hooks.json types .mcp.json skills docs/flow-contract.md`
+- [x] 1.1 `claude plugin test .` passes with 12 tests and 0 failures — f1ad3f2
+- [x] 1.2 `claude plugin validate .` passes — f1ad3f2
+- [x] 1.3 `! grep -qE 'isLocal|isInteractive|surface' hooks/register.tsx` — f1ad3f2
+- [x] 1.4 `! grep -q 'never started' tests/register.test.tsx && ! grep -q 'SDK session' tests/register.test.tsx` — f1ad3f2
+- [x] 1.5 The three new tests fail against the 0.8.0 module (`git show main:hooks/register.tsx`) and pass with the fix — f1ad3f2
+- [x] 1.6 `git diff --quiet main -- hooks/hooks.json types .mcp.json skills docs/flow-contract.md` — f1ad3f2
 #### Manual
 - [ ] 1.7 In a session started like the desktop app, the block is hidden under every fence variant and `/rs-result` exists and toggles (AC-01, AC-03)
 
 ### Phase 2: Docs wording and release 0.8.1
 #### Automated
-- [ ] 2.1 `python3 -c "import json;a=json.load(open('.claude-plugin/plugin.json'))['version'];b=json.load(open('.codex-plugin/plugin.json'))['version'];assert a==b=='0.8.1'"`
-- [ ] 2.2 `grep -q '^`0.8.1`$' README.md && grep -q 'wersji `0.8.1`' USAGE.md && ! grep -rq '0\.8\.0' README.md USAGE.md .claude-plugin .codex-plugin`
-- [ ] 2.3 `! grep -qE 'lokalnej, interaktywnej|tylko Claude Code' README.md && ! grep -q 'in local sessions' context/foundation/tech-stack.md`
-- [ ] 2.4 `claude plugin validate .` passes and `claude plugin test .` passes
-- [ ] 2.5 `git diff --quiet main -- hooks/hooks.json types .mcp.json skills docs/flow-contract.md`
+- [x] 2.1 `python3 -c "import json;a=json.load(open('.claude-plugin/plugin.json'))['version'];b=json.load(open('.codex-plugin/plugin.json'))['version'];assert a==b=='0.8.1'"`
+- [x] 2.2 `grep -q '^`0.8.1`$' README.md && grep -q 'wersji `0.8.1`' USAGE.md && ! grep -rq '0\.8\.0' README.md USAGE.md .claude-plugin .codex-plugin`
+- [x] 2.3 `! grep -qE 'lokalnej, interaktywnej|tylko Claude Code' README.md && ! grep -q 'in local sessions' context/foundation/tech-stack.md`
+- [x] 2.4 `claude plugin validate .` passes and `claude plugin test .` passes
+- [x] 2.5 `git diff --quiet main -- hooks/hooks.json types .mcp.json skills docs/flow-contract.md`
 #### Manual
 - [ ] 2.6 AC-05: a real `claude -p` / SDK run with the plugin installed prints the full block and `Status:` line, identical to a run without the plugin
 - [ ] 2.7 AC-06: the plugin installs from the marketplace at 0.8.1 and `/rs-result` exists
