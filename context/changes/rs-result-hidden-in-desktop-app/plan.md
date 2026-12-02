@@ -38,7 +38,7 @@ Single increment: the issue is one area, the fix, docs and bump are one small de
 ## Increments
 | # | Name | Phases | Depends on | User-visible | Status | PR |
 |---|---|---|---|---|---|---|
-| 1 | Hide the block on every surface, docs, release 0.8.1 | 1-2 | — | yes | pending | — |
+| 1 | Hide the block on every surface, docs, release 0.8.1 | 1-2 | — | yes | in-progress | — |
 
 ## Critical Implementation Details
 - **Streaming.** Unclosed fence rules after the change: named `rs-result`, or already showing `"skill"` or `"status"`, or an unclosed JSON-language fence still empty (only whitespace or `{`) is hidden; an unclosed bare fence is shown, even when empty.
