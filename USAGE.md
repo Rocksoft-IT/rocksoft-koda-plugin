@@ -193,4 +193,4 @@ Stały układ, żeby czytał je zarówno człowiek, jak i automat:
 
 ## Wersja
 
-Dokument dotyczy pluginu `rocksoft-koda` w wersji `0.7.0`.
+Dokument dotyczy pluginu `rocksoft-koda` w wersji `0.8.0`.

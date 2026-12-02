@@ -36,7 +36,7 @@ The version bump is a separate stacked increment, because FR-008 forbids it befo
 | # | Name | Phases | Depends on | User-visible | Status | PR |
 |---|---|---|---|---|---|---|
 | 1 | Hide-rs-result module, toggle, docs | 1-2 | — | yes | done | — |
-| 2 | Release gate and version bump to 0.8.0 | 3 | 1 | yes | pending | — |
+| 2 | Release gate and version bump to 0.8.0 | 3 | 1 | yes | done | — |
 
 ## Critical Implementation Details
 - **Release gate (FR-008, AC-06).** The Manual rows 3.5 and 3.6 are the gate; the Automated rows 3.1-3.4 only check the bump is consistent. rs-implement cannot verify Manual rows, so they stay `[ ]` and surface as `manual-pending`; the gate is enforced by the human: merge increment 2's PR only after AC-06 passed, and if it fails stop and report instead (the bump then stays unmerged and the version stays 0.7.0).
@@ -152,10 +152,10 @@ The scanner runs only when the text contains a triple backtick; one pass over th
 
 ### Phase 3: Release gate and version bump
 #### Automated
-- [ ] 3.1 `python3 -c "import json;a=json.load(open('.claude-plugin/plugin.json'))['version'];b=json.load(open('.codex-plugin/plugin.json'))['version'];assert a==b=='0.8.0'"`
-- [ ] 3.2 `grep -q '^`0.8.0`$' README.md && grep -q 'wersji `0.8.0`' USAGE.md && ! grep -rq '0\.7\.0' README.md USAGE.md .claude-plugin .codex-plugin`
-- [ ] 3.3 `claude plugin validate .` passes and `claude plugin test .` passes
-- [ ] 3.4 `git diff --quiet feat/hide-rs-result-block/1 -- hooks types tests .mcp.json skills docs/flow-contract.md`
+- [x] 3.1 `python3 -c "import json;a=json.load(open('.claude-plugin/plugin.json'))['version'];b=json.load(open('.codex-plugin/plugin.json'))['version'];assert a==b=='0.8.0'"` — c303718
+- [x] 3.2 `grep -q '^`0.8.0`$' README.md && grep -q 'wersji `0.8.0`' USAGE.md && ! grep -rq '0\.7\.0' README.md USAGE.md .claude-plugin .codex-plugin` — c303718
+- [x] 3.3 `claude plugin validate .` passes and `claude plugin test .` passes — c303718
+- [x] 3.4 `git diff --quiet feat/hide-rs-result-block/1 -- hooks types tests .mcp.json skills docs/flow-contract.md` — c303718
 #### Manual
 - [ ] 3.5 Release gate (AC-06): with the plugin installed from the marketplace on a clean Claude Code, `/rs-result` exists, the block is hidden (AC-01), and `rs-feature`, `rs-status` and the MCP connector work with no new sign-in steps; if any of this fails, do not merge this PR and report instead of releasing
 - [ ] 3.6 Other hosts (AC-08): in Claude Desktop chat and in Codex, installation and `rs-feature`/`rs-status` work as today with the module ignored; record the result in the PR (or under open questions if not verified)
