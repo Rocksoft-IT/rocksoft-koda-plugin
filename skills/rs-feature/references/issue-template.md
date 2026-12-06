@@ -104,8 +104,9 @@ user meets it in the flow. No components, no implementation.
 <!-- only when the client attached files in rs-feature; omit otherwise. Lists only this repository's files -->
 - `<name>` — <one-line description> — `context/attachments/<issue-number>/<name>`
 
-The file content is not in this body; Rocksoft Flow stores the files and they
-are committed to the repository at the paths above after the issue is created.
+The file content is not in this body; each file is uploaded with
+`upload_attachment` before the issue is created, and the files are committed
+to the repository at the paths above after the issue is created.
 `<issue-number>` stays a literal placeholder in the draft.
 
 ## Non-functional requirements

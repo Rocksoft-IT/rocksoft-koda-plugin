@@ -159,17 +159,17 @@ Text-level only, since the artifact is a skill definition: the new consistency t
 
 ### Phase 2: Contract, user docs and version
 #### Automated
-- [x] 2.1 `grep -q "upload_attachment" docs/flow-contract.md && grep -q "attachments" docs/flow-contract.md && grep -q "attach_files_to_issue" docs/flow-contract.md` succeed
-- [x] 2.2 `grep -c "trzech narzędzi" docs/flow-contract.md` is 0
-- [x] 2.3 `grep -q "upload_attachment" README.md && grep -q "Załączniki" USAGE.md` succeed
-- [x] 2.4 both manifests parse as JSON, `grep -rn "0\.8\.1" README.md USAGE.md .claude-plugin .codex-plugin` returns nothing, and `"version": "0.9.0"` appears once in each manifest
-- [x] 2.5 `claude plugin validate .` passes
+- [x] 2.1 `grep -q "upload_attachment" docs/flow-contract.md && grep -q "attachments" docs/flow-contract.md && grep -q "attach_files_to_issue" docs/flow-contract.md` succeed — 9d18ee8
+- [x] 2.2 `grep -c "trzech narzędzi" docs/flow-contract.md` is 0 — 9d18ee8
+- [x] 2.3 `grep -q "upload_attachment" README.md && grep -q "Załączniki" USAGE.md` succeed — 9d18ee8
+- [x] 2.4 both manifests parse as JSON, `grep -rn "0\.8\.1" README.md USAGE.md .claude-plugin .codex-plugin` returns nothing, and `"version": "0.9.0"` appears once in each manifest — 9d18ee8
+- [x] 2.5 `claude plugin validate .` passes — 9d18ee8
 #### Manual
 - [ ] 2.6 The limits stated in the contract doc, USAGE and `SKILL.md` read the same to a person comparing them
 
 ### Phase 3: Consistency test
 #### Automated
-- [ ] 3.1 `claude plugin test .` passes, including the existing `tests/register.test.tsx` cases and the new file
-- [ ] 3.2 `grep -c "^test(" tests/rs-feature-attachments.test.tsx` is at least 4
+- [x] 3.1 `claude plugin test .` passes, including the existing `tests/register.test.tsx` cases and the new file
+- [x] 3.2 `grep -c "^test(" tests/rs-feature-attachments.test.tsx` is at least 4
 #### Manual
 - [ ] 3.3 Temporarily changing a limit in `SKILL.md` makes the new test fail (checked once by the implementer, then reverted)
