@@ -39,7 +39,7 @@ Keep the whole behavior in `SKILL.md` as one new step plus targeted amendments t
 ## Increments
 | # | Name | Phases | Depends on | User-visible | Status | PR |
 |---|---|---|---|---|---|---|
-| 1 | rs-feature attachments | 1-3 | — | yes | pending | — |
+| 1 | rs-feature attachments | 1-3 | — | yes | in-progress | — |
 
 ## Critical Implementation Details
 - **Ordering inside Step 6.** For each repository in deploy order: (1) upload each of that repository's files, collecting `attachment_id`s; (2) if any upload failed after the one retry, stop that repository (and the batch, per the existing mid-batch rule) and print draft and file contents; (3) call `create_feature_issue` with `attachments` set to the ids in the order the files are listed in the draft; the `attachments` field is omitted entirely when the repository has no files (AC-01).
