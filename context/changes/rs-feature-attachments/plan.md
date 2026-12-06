@@ -169,7 +169,7 @@ Text-level only, since the artifact is a skill definition: the new consistency t
 
 ### Phase 3: Consistency test
 #### Automated
-- [x] 3.1 `claude plugin test .` passes, including the existing `tests/register.test.tsx` cases and the new file
-- [x] 3.2 `grep -c "^test(" tests/rs-feature-attachments.test.tsx` is at least 4
+- [x] 3.1 `claude plugin test .` passes, including the existing `tests/register.test.tsx` cases and the new file — 748077c
+- [x] 3.2 `grep -c "^test(" tests/rs-feature-attachments.test.tsx` is at least 4 — 748077c
 #### Manual
 - [ ] 3.3 Temporarily changing a limit in `SKILL.md` makes the new test fail (checked once by the implementer, then reverted)
