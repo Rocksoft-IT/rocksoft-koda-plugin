@@ -150,20 +150,20 @@ Text-level only, since the artifact is a skill definition: the new consistency t
 
 ### Phase 1: Skill behavior and issue template
 #### Automated
-- [x] 1.1 `grep -c "upload_attachment" skills/rs-feature/SKILL.md` is at least 8 and `grep -q "attachments: \[" skills/rs-feature/SKILL.md` succeeds
-- [x] 1.2 `grep -q "^### Step 2b" skills/rs-feature/SKILL.md` and `grep -q "^## Attachments" skills/rs-feature/references/issue-template.md` succeed
-- [x] 1.3 every limit appears in `SKILL.md`: `grep -q "60 000" skills/rs-feature/SKILL.md && grep -q "md, txt, csv, json, yaml, yml, xml, html" skills/rs-feature/SKILL.md && grep -qF '^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$' skills/rs-feature/SKILL.md`
-- [x] 1.4 no new step number is skipped or renamed: `grep -c "^### Step [0-6]" skills/rs-feature/SKILL.md` is 8 (Steps 0-6 plus Step 2b)
+- [x] 1.1 `grep -c "upload_attachment" skills/rs-feature/SKILL.md` is at least 8 and `grep -q "attachments: \[" skills/rs-feature/SKILL.md` succeeds — db446c6
+- [x] 1.2 `grep -q "^### Step 2b" skills/rs-feature/SKILL.md` and `grep -q "^## Attachments" skills/rs-feature/references/issue-template.md` succeed — db446c6
+- [x] 1.3 every limit appears in `SKILL.md`: `grep -q "60 000" skills/rs-feature/SKILL.md && grep -q "md, txt, csv, json, yaml, yml, xml, html" skills/rs-feature/SKILL.md && grep -qF '^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$' skills/rs-feature/SKILL.md` — db446c6
+- [x] 1.4 no new step number is skipped or renamed: `grep -c "^### Step [0-6]" skills/rs-feature/SKILL.md` is 8 (Steps 0-6 plus Step 2b) — db446c6
 #### Manual
 - [ ] 1.5 Reading AC-01 to AC-06 of the issue through `SKILL.md` end to end, each has a place in the text that produces the stated behavior, and a no-files conversation has no new question or call
 
 ### Phase 2: Contract, user docs and version
 #### Automated
-- [ ] 2.1 `grep -q "upload_attachment" docs/flow-contract.md && grep -q "attachments" docs/flow-contract.md && grep -q "attach_files_to_issue" docs/flow-contract.md` succeed
-- [ ] 2.2 `grep -c "trzech narzędzi" docs/flow-contract.md` is 0
-- [ ] 2.3 `grep -q "upload_attachment" README.md && grep -q "Załączniki" USAGE.md` succeed
-- [ ] 2.4 both manifests parse as JSON, `grep -rn "0\.8\.1" README.md USAGE.md .claude-plugin .codex-plugin` returns nothing, and `"version": "0.9.0"` appears once in each manifest
-- [ ] 2.5 `claude plugin validate .` passes
+- [x] 2.1 `grep -q "upload_attachment" docs/flow-contract.md && grep -q "attachments" docs/flow-contract.md && grep -q "attach_files_to_issue" docs/flow-contract.md` succeed
+- [x] 2.2 `grep -c "trzech narzędzi" docs/flow-contract.md` is 0
+- [x] 2.3 `grep -q "upload_attachment" README.md && grep -q "Załączniki" USAGE.md` succeed
+- [x] 2.4 both manifests parse as JSON, `grep -rn "0\.8\.1" README.md USAGE.md .claude-plugin .codex-plugin` returns nothing, and `"version": "0.9.0"` appears once in each manifest
+- [x] 2.5 `claude plugin validate .` passes
 #### Manual
 - [ ] 2.6 The limits stated in the contract doc, USAGE and `SKILL.md` read the same to a person comparing them
 

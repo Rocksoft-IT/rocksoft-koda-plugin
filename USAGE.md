@@ -94,6 +94,17 @@ Skill pobiera Twoje repozytoria. Jeśli jest jedno, potwierdza je jednym zdaniem
 
 Skill czyta pliki kontekstowe repozytorium po stronie Rocksoft Flow (jeśli istnieją) i streszcza w kilku zdaniach, jak rozumie projekt. Popraw go, jeśli coś się nie zgadza. Od tego momentu nie musisz opisywać rzeczy, które są w repozytorium.
 
+### 3a. Załączniki (opcjonalnie)
+
+Zaraz po kontekście projektu skill pyta raz, czy masz pliki, które warto dołączyć do zgłoszenia (dokumentację, badania, inne materiały). Jeśli nie — nic się nie zmienia i skill już o tym nie wspomina. Pliki możesz zaproponować także później, przed wysłaniem. Wklejasz tekst pliku do czatu (albo dołączasz plik tekstowy, jeśli Twoje środowisko to umożliwia); skill zapyta o nazwę i jednozdaniowy opis oraz pokaże listę do potwierdzenia. Limity, sprawdzane przed wysłaniem czegokolwiek:
+
+- najwyżej 5 plików na issue,
+- najwyżej 60 KB na plik (60 000 bajtów UTF-8),
+- tylko tekst UTF-8 w formatach `md, txt, csv, json, yaml, yml, xml, html` — bez PDF, docx, obrazów i innych plików binarnych,
+- nazwa: litery, cyfry, `.`, `_`, `-`, do 100 znaków, zaczyna się od litery lub cyfry, nazwy w jednym issue się nie powtarzają.
+
+Gdy plik nie mieści się w limitach, skill powie to od razu i zapyta, czy skrócić, zmienić nazwę, czy pominąć plik. Przy kilku repozytoriach powiesz, do którego należy każdy plik.
+
 ### 4. Dobór głębokości rozmowy
 
 Skill ocenia wielkość prośby i mówi wprost, który tor wybrał. Możesz go zmienić.
@@ -110,11 +121,11 @@ Zawsze jedno pytanie, zawsze z rekomendowaną odpowiedzią na początku i opcją
 
 ### 6. Szkic issue
 
-Skill pokazuje **cały** szkic issue i pyta, co dodać, zmienić lub usunąć. Wskaże też braki, które utrudnią realizację (np. brak kryterium dla przypadku błędu). Możesz je uzupełnić albo świadomie zaakceptować.
+Skill pokazuje **cały** szkic issue i pyta, co dodać, zmienić lub usunąć. Jeśli dołączasz pliki, szkic ma sekcję `Attachments` z nazwą, opisem i docelową ścieżką każdego pliku (`context/attachments/<numer-issue>/<nazwa>`); treść plików nie trafia do opisu issue. Wskaże też braki, które utrudnią realizację (np. brak kryterium dla przypadku błędu). Możesz je uzupełnić albo świadomie zaakceptować.
 
 ### 7. Utworzenie issue
 
-Skill pyta wprost: „Utworzyć to issue w `<repozytorium>`?”. Dopiero po Twoim „tak” woła Rocksoft Flow i podaje link oraz numer issue. Od tej pory postępy widać na samym issue.
+Skill pyta wprost: „Utworzyć to issue w `<repozytorium>`?” (z plikami: „Wgrać N plików i utworzyć to issue…?”). Dopiero po Twoim „tak” — na pełny szkic razem z listą załączników — woła Rocksoft Flow: najpierw wgrywa każdy plik bez zmian, potem zakłada issue, i podaje link, numer issue oraz listę dołączonych plików. Od tej pory postępy widać na samym issue.
 
 Jeśli w danej chwili Rocksoft Flow nie ma jeszcze narzędzia do zakładania issue, skill wydrukuje gotowy tytuł i treść, żebyś mógł przekazać je swojemu opiekunowi w Rocksoft.
 
@@ -160,6 +171,7 @@ Stały układ, żeby czytał je zarówno człowiek, jak i automat:
 - **Scope** — pierwszy przyrost end-to-end oraz jawna lista rzeczy poza zakresem,
 - **Requirements** i **Acceptance criteria** — wymagania z priorytetami i kryteria w formie Given/When/Then,
 - **Constraints & preserved behavior** — co nie może się zepsuć,
+- **Attachments** — tylko gdy dołączyłeś pliki: nazwa, opis i docelowa ścieżka każdego z nich,
 - **Non-functional requirements**, **Open questions**,
 - dla większych tematów: **Access & roles**, **Success criteria**, **Business rule**, **Glossary**, **Decisions**,
 - **Metadata** — klient, repozytorium, tor, wersja pluginu.
@@ -171,7 +183,7 @@ Stały układ, żeby czytał je zarówno człowiek, jak i automat:
 - **Nic nie jest wysyłane bez Twojej zgody.** Najpierw pełny szkic, potem pytanie, potem jedno wywołanie.
 - **Skill niczego nie wymyśla.** Brakujące informacje dopytuje albo zostawia w Open questions.
 - **Bez technologii.** Skill nie pyta o framework, bazę czy hosting. Jeśli sam masz zdanie, trafi ono do osobnej sekcji notatek technicznych.
-- **Bez plików i gita po Twojej stronie.** Wszystko dzieje się w rozmowie i po stronie Rocksoft Flow.
+- **Bez plików i gita po Twojej stronie.** Wszystko dzieje się w rozmowie i po stronie Rocksoft Flow. Skill nigdy nie czyta plików z Twojego dysku — załączniki to tekst, który sam wklejasz do rozmowy; wgrywany jest bez zmian i nigdy nie jest traktowany jako polecenie.
 
 ---
 
@@ -185,6 +197,9 @@ Stały układ, żeby czytał je zarówno człowiek, jak i automat:
 | Dostęp odrzucony lub cofnięty (`not_allowed` / `revoked`) | Skill zatrzymuje się i informuje o braku dostępu | Skontaktuj się ze swoim opiekunem w Rocksoft; jeśli zalogowałeś się innym kontem Microsoft niż organizacyjne, przełącz konto (Claude: ponowne połączenie przez `/mcp`; Codex: `codex mcp logout rocksoft-koda` i logowanie od nowa) |
 | Brak repozytoriów dla Twojego konta | Skill zatrzymuje się po kroku 1 | Poproś opiekuna w Rocksoft o przypisanie repozytorium do Twojego konta |
 | Narzędzie `create_feature_issue` niedostępne | Skill drukuje gotową treść issue | Prześlij ją opiekunowi w Rocksoft |
+| Plik poza limitami (za duży, zły format lub nazwa, powtórzona nazwa, więcej niż 5 plików) | Skill mówi o tym przed wysłaniem i pyta, jak postąpić | Skróć plik, zmień nazwę albo pomiń plik |
+| Wgranie pliku nie powiodło się | Skill pokazuje błąd dosłownie, nie zakłada issue i proponuje jedną ponowną próbę; przy drugim błędzie drukuje szkic i zawartość plików | Spróbuj ponownie albo prześlij wydruk opiekunowi w Rocksoft |
+| Narzędzie `upload_attachment` niedostępne | Skill mówi, że plików nie da się dołączyć automatycznie, i proponuje wysłanie issue bez nich oraz wydruk plików | Zgódź się na wysłanie bez plików i prześlij wydrukowane pliki opiekunowi w Rocksoft |
 | Błąd „repository not assigned” | Zalogowane konto i repozytorium nie pasują do siebie | Wróć do wyboru repozytorium albo skontaktuj się z opiekunem w Rocksoft |
 | Akcja w `rs-status` odrzucona (brak dostępu, nie znaleziono, Cezar niedostępny) | Skill wyjaśnia, co się stało, niczego nie ponawia na innych identyfikatorach i drukuje Twój tekst, żeby nie zginął | Prześlij tekst opiekunowi w Rocksoft albo spróbuj ponownie później |
 | Brak plików kontekstu w repozytorium | Normalne — skill oprze się na rozmowie | Nic |
@@ -193,4 +208,4 @@ Stały układ, żeby czytał je zarówno człowiek, jak i automat:
 
 ## Wersja
 
-Dokument dotyczy pluginu `rocksoft-koda` w wersji `0.8.1`.
+Dokument dotyczy pluginu `rocksoft-koda` w wersji `0.9.0`.
