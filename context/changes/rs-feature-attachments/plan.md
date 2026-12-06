@@ -150,10 +150,10 @@ Text-level only, since the artifact is a skill definition: the new consistency t
 
 ### Phase 1: Skill behavior and issue template
 #### Automated
-- [ ] 1.1 `grep -c "upload_attachment" skills/rs-feature/SKILL.md` is at least 8 and `grep -q "attachments: \[" skills/rs-feature/SKILL.md` succeeds
-- [ ] 1.2 `grep -q "^### Step 2b" skills/rs-feature/SKILL.md` and `grep -q "^## Attachments" skills/rs-feature/references/issue-template.md` succeed
-- [ ] 1.3 every limit appears in `SKILL.md`: `grep -q "60 000" skills/rs-feature/SKILL.md && grep -q "md, txt, csv, json, yaml, yml, xml, html" skills/rs-feature/SKILL.md && grep -qF '^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$' skills/rs-feature/SKILL.md`
-- [ ] 1.4 no new step number is skipped or renamed: `grep -c "^### Step [0-6]" skills/rs-feature/SKILL.md` is 8 (Steps 0-6 plus Step 2b)
+- [x] 1.1 `grep -c "upload_attachment" skills/rs-feature/SKILL.md` is at least 8 and `grep -q "attachments: \[" skills/rs-feature/SKILL.md` succeeds
+- [x] 1.2 `grep -q "^### Step 2b" skills/rs-feature/SKILL.md` and `grep -q "^## Attachments" skills/rs-feature/references/issue-template.md` succeed
+- [x] 1.3 every limit appears in `SKILL.md`: `grep -q "60 000" skills/rs-feature/SKILL.md && grep -q "md, txt, csv, json, yaml, yml, xml, html" skills/rs-feature/SKILL.md && grep -qF '^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$' skills/rs-feature/SKILL.md`
+- [x] 1.4 no new step number is skipped or renamed: `grep -c "^### Step [0-6]" skills/rs-feature/SKILL.md` is 8 (Steps 0-6 plus Step 2b)
 #### Manual
 - [ ] 1.5 Reading AC-01 to AC-06 of the issue through `SKILL.md` end to end, each has a place in the text that produces the stated behavior, and a no-files conversation has no new question or call
 
