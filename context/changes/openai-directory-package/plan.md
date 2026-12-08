@@ -38,7 +38,7 @@ One increment in one area, four phases: (1) manifest metadata and version, (2) t
 ## Increments
 | # | Name | Phases | Depends on | User-visible | Status | PR |
 |---|---|---|---|---|---|---|
-| 1 | OpenAI directory package | 1-4 | — | yes | pending | — |
+| 1 | OpenAI directory package | 1-4 | — | yes | in-progress | — |
 
 ## Phase 1: Codex manifest metadata and version
 ### Overview
