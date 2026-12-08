@@ -1,7 +1,7 @@
 ---
 change_id: plugin-directory-validation
 title: Plugin passes the Anthropic plugin directory validation
-status: implemented
+status: impl_reviewed
 created: 2026-12-08
 updated: 2026-12-08
 archived_at: null
