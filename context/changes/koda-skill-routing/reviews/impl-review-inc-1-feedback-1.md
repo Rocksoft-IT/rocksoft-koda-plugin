@@ -2,19 +2,19 @@
 # Implementation Review: Koda skill routing — Increment 1, feedback cycle 1
 
 **Plan**: context/changes/koda-skill-routing/plan.md   **Scope**: increment 1 (phases 1-2), client feedback   **Date**: 2026-11-30
-**Round**: 2   **Verdict**: APPROVED   **Findings**: 3
+**Round**: 2   **Verdict**: NEEDS_ATTENTION   **Findings**: 4
 
 Feedback (PR #15, piotrczyz): "version 0.7.0 [is] already merged into the main branch. Can you check if we should bump the version?" Jev hint `feedback_out_of_scope=no`: treated as in scope. Documentation/JSON-only diff, reviewed inline. Base: `origin/main` (c82e032).
 
 ## Verdicts
 | Dimension | Verdict |
 |---|---|
-| Plan Adherence | PASS (plan's `0.7.0` superseded by main; adaptation recorded in fix-r1.md) |
+| Plan Adherence | WARNING (merge of main lost the F1 bump, see F4; plan's `0.7.0` superseded by main; adaptation recorded in fix-r1.md) |
 | Scope Discipline | PASS |
 | Safety & Quality | PASS |
 | Architecture | PASS (no `context/architecture/model.c4`) |
 | Pattern Consistency | PASS (minor bump per new capability, precedent 0.5.0 -> 0.6.0 codex-support, 0.6.0 -> 0.7.0 post-issue-flows) |
-| Success Criteria | PASS |
+| Success Criteria | WARNING (1.2 still holds as 'equal', but equal to main's 0.8.3) |
 
 ## Evidence
 - `origin/main:.claude-plugin/plugin.json:3` is `0.7.0`; it arrived with `6980e8a feat(koda-post-issue-flows): wiring and version bump (p5)`, a different change.
@@ -59,3 +59,15 @@ Feedback (PR #15, piotrczyz): "version 0.7.0 [is] already merged into the main b
 ## Round 2
 Re-review of fix e99bceb (read `reviews/fix-r1.md` and the commit diff). The diff touches exactly the four files named in F1 (both manifests `0.8.0`, README.md:119, USAGE.md:196) plus `fix-r1.md`; no ACCEPT finding touched. Re-run: four JSON files parse (PASS); both manifests `0.8.0` and equal (PASS); `grep 0.7.0` outside `context/` returns nothing (PASS); `git diff --quiet origin/main...HEAD -- skills .mcp.json docs/flow-contract.md` (PASS). No suite or build exists. F2 and F3 stay ACCEPT; F3's list is for propagation into increment 2. Criterion 1.2 is read as "manifests, README and USAGE agree", now `0.8.0`.
 `next: rs-archive` is not due: increment 2 is still pending.
+
+### F4 — Merge of main (0944ee0) resolved the version to main's 0.8.3, which undoes the F1 bump
+- **Severity**: WARNING
+- **Impact**: LOW
+- **Dimension**: Safety & Quality
+- **Location**: .claude-plugin/plugin.json:3, .codex-plugin/plugin.json:3, README.md:131, USAGE.md:196
+- **Detail**: Before the merge the branch carried `0.8.0` (F1, e99bceb). Main moved on to `0.8.3` (`336d83f`), and the four conflicts were resolved by taking main's version in all four files. Everything else was kept correctly: `dependencies: ["rs-skills"]` in the Claude manifest, `privacyPolicyUrl` and `license` from main, both marketplace entries for rs-skills (pin `rs-skills--v3.2.0`), the README link to `docs/client-setup.md` next to main's privacy and LICENSE lines, no conflict markers, four JSON files parse. But the diff of this increment against main now carries no version line at all (`git diff 336d83f HEAD` on the manifests shows only the dependency and formatting). That is exactly the F1 state again: an install already at `0.8.3` sees an identical version after this merges, so Claude's version-keyed auto-update and Codex `marketplace upgrade` have no reason to fetch the manifest with the rs-skills dependency. The merge also made `0.8.0` (named in F3 for increment 2: `minKodaVersion` example, test comment, "first version with hooks") lower than what main already released.
+- **Fix**: Bump to the next minor, `0.9.0` (new capability, as in F1), in both manifests (equal values), `README.md` `## Wersja` (line 131) and the last line of `USAGE.md` (line 196, "w wersji `0.9.0`"). Nothing else outside `context/` names the version. F3 items 2-3 and the `pr-summary.md` wording then read `0.9.0` instead of `0.8.0`.
+- **Decision**: FIX — a version value in configuration files, so not a review-round prose fix; it goes through `rs-implement --from-review`.
+
+## Merge re-check (0944ee0)
+Repair round after merging main. Checked: both manifests parse and are equal (`0.8.3`), Claude manifest keeps `dependencies: ["rs-skills"]`, `privacyPolicyUrl` and Codex/Claude `license` come from main, marketplaces unchanged from the approved state, README keeps the `docs/client-setup.md` link and main's privacy/LICENSE text, USAGE differs from main by nothing, no conflict markers. Diff against main is limited to this increment's own files. No suite or build exists. Result: the only defect is F4. This is a new defect created by the merge, not a finding left open after two fix rounds, so it is not counted toward the round-3 rule; rounds stay at 2.
