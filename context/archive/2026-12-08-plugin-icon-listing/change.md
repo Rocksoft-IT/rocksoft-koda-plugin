@@ -1,10 +1,10 @@
 ---
 change_id: plugin-icon-listing
 title: Plugin ships an icon for the Claude plugin directory listing
-status: impl_reviewed
+status: archived
 created: 2026-12-08
 updated: 2026-12-08
-archived_at: null
+archived_at: 2026-12-08T13:47:51Z
 ---
 
 ## Notes
