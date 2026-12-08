@@ -39,7 +39,7 @@ Fixture repo with `.claude/skills/rs-plan`, `.claude/skills/rs-impl_review`, `.a
 - **Location**: `.claude-plugin/plugin.json:11-13`; `.claude-plugin/marketplace.json:13-22` (entry `rs-skills`, `git-subdir`, ref `rs-skills--v3.2.0`); `.agents/plugins/marketplace.json:19-30`
 - **Detail**: Maintainer: "Usuń zależność Kody od pluginu rs-skills (dependencies w plugin.json i wpisy rs-skills w obu marketplace'ach)". The bundle installs rs-skills into client repositories, so a second install path through Koda is a duplicate and pins a release tag (3.2.0) that is not published.
 - **Fix**: Delete the `dependencies` array from `.claude-plugin/plugin.json`; delete the `rs-skills` entry from `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` so both match `origin/main` apart from the version bump (F6). Keep JSON valid (`claude plugin validate .`).
-- **Decision**: FIX — explicit maintainer instruction.
+- **Decision**: FIXED (6d9da16) — explicit maintainer instruction.
 
 ### F2 — `docs/client-setup.md` is built around installing rs-skills through Koda
 - **Severity**: WARNING
@@ -48,7 +48,7 @@ Fixture repo with `.claude/skills/rs-plan`, `.claude/skills/rs-impl_review`, `.a
 - **Location**: `docs/client-setup.md:1-6` (title, "Koda lists rs-skills in its own marketplace"), `:34-35` (dependency sentence), `:55-77` (Codex "both packages", `[plugins."rs-skills@rocksoft-koda"]`, `codex plugin add rs-skills@rocksoft-koda`), `:99-103` ("Pinned release")
 - **Detail**: Each of these states something that is no longer true once F1 is applied. The doc itself stays useful (the committed `.claude/settings.json` and `.codex/config.toml` for Koda, per-developer install, hook trust, updates).
 - **Fix**: Retitle to "Client setup: Koda in a repository"; say in the intro that the rs-* skills come from the rs-skills bundle (`.claude/skills`, `.agents/skills`), which Rocksoft keeps updated through its own update PRs, and that this guide covers Koda only. Remove the dependency sentence, the Codex rs-skills config block and `codex plugin add rs-skills@…`, and the whole "Pinned release" section (fix the Codex intro "both packages are listed … both are enabled"). Keep hook trust and update sections.
-- **Decision**: FIX — wording the maintainer asked to clean ("docs/client-setup wording that depends on it").
+- **Decision**: FIXED (6d9da16) — wording the maintainer asked to clean ("docs/client-setup wording that depends on it").
 
 ### F3 — AGENTS.md section duplicates the bundle's managed block instead of complementing it
 - **Severity**: WARNING
@@ -57,7 +57,7 @@ Fixture repo with `.claude/skills/rs-plan`, `.claude/skills/rs-impl_review`, `.a
 - **Location**: `docs/agents-md-section.md:13-17` (heading "Rocksoft Koda and rs-skills", "Koda brings the Rocksoft rs-* skills with it"), `:41-47` (Workflow table: review/plan/implement/archive rows), `:49-58` ("One-time install" of both hosts), `:90-94` ("Use the Rocksoft skills"), `:66` (example `minKodaVersion`)
 - **Detail**: Maintainer: the section must complement the managed block `<!-- rs-skills:begin --> … <!-- rs-skills:end -->` of the bundle, not repeat it. The block already tells the agent how to use the rs-* skills; the section repeats the skill-usage guidance and claims Koda installs them.
 - **Fix**: Rewrite so the section only covers what the bundle block does not: routing hooks (session-start map and next step, prompt hint), the one-time local/server question and `.rocksoft/koda.json`, Koda doctor (one notice, one question), Rocksoft as a partner (koda@rocksoft.pl), Codex hook trust and the update reminder, and the `CLAUDE.md` pointer. Rename the heading to "Rocksoft Koda"; open with one sentence that the rs-* skills and their usage are described by the rs-skills managed block, that the section sits outside the `rs-skills:begin/end` markers, and that neither is to be edited inside the other. Drop the "Use the Rocksoft skills" paragraph and the review/plan/implement/archive row (keep "a change" and "a question" rows, which are Koda's routing); make "One-time install" Koda-only and link `client-setup.md`. Update the example `minKodaVersion` to the new version (F6).
-- **Decision**: FIX — explicit maintainer instruction.
+- **Decision**: FIXED (6d9da16) — explicit maintainer instruction.
 
 ### F4 — Hook text names the plugin-namespaced agent and points at the removed plugin install
 - **Severity**: WARNING
@@ -66,7 +66,7 @@ Fixture repo with `.claude/skills/rs-plan`, `.claude/skills/rs-impl_review`, `.a
 - **Location**: `hooks/scripts/koda_hook.py:458`, `:625`, `:630` (`rs-skills:rs-orchestrator`), `:478-479` ("if rs-skills is not enabled, see docs/client-setup.md"), `:28` (`OWN_PLUGINS`), `:645` ("from rs-skills")
 - **Detail**: With the bundle, the agent is installed as `rs-orchestrator` in the repo, not as `rs-skills:rs-orchestrator` (that namespace exists only for a plugin install), so the local-mode instruction would point the model at a name that does not resolve. The missing-skills note sends the developer to a Koda guide that no longer installs rs-skills.
 - **Fix**: Say "the `rs-orchestrator` agent" in all three places (mention `rs-skills:rs-orchestrator` only as the alternative when rs-skills is installed as a plugin). Reword the note to: no rs-* skills detected; the repository needs the rs-skills bundle (`.claude/skills`, `.agents/skills`), ask the user to contact Rocksoft (koda@rocksoft.pl); drop the `client-setup.md` pointer. Keep `OWN_PLUGINS` as is (a plugin-installed rs-skills still counts as ours). Update the three test assertions that expect `rs-skills:rs-orchestrator` (`hooks/tests/test_koda_hook.py:105`, `:482`, `:497`).
-- **Decision**: FIX — required by "traktować skille z bundla jako zainstalowane rs-skills".
+- **Decision**: FIXED (6d9da16) — required by "traktować skille z bundla jako zainstalowane rs-skills".
 
 ### F5 — No test pins that bundle skills count as installed rs-skills
 - **Severity**: WARNING
@@ -75,7 +75,7 @@ Fixture repo with `.claude/skills/rs-plan`, `.claude/skills/rs-impl_review`, `.a
 - **Location**: `hooks/tests/test_koda_hook.py` (`DoctorTests.add_rs_skill` at `:265-270` only writes into the plugin cache `~/.claude/plugins/cache/*/rs-skills/*`)
 - **Detail**: Every doctor and note test installs rs-skills the plugin way, so the bundle path, the maintainer's requirement, is untested; a later change to `build_catalog` could break it silently. Behaviour is correct today (probe above).
 - **Fix**: Add tests with no plugin cache and rs-* skills only under `<repo>/.claude/skills/` and, separately, `<repo>/.agents/skills/`: (a) session start has no "no rs-* skills were detected" note; (b) with the same fixture plus a repo command overlapping a bundle skill (e.g. `preflight` and `rs-impl_review`), session start shows the doctor notice and the prompt hook offers the one question; (c) a bundle skill is never reported as the repo side of an overlap; (d) an empty fixture (no plugin cache, no bundle) still shows the note. Record in `fix-r1.md` that the new tests fail when `rs_items` ignores `repo`-sourced items, or state that this was checked by temporarily editing it.
-- **Decision**: FIX — pins the requested behaviour.
+- **Decision**: FIXED (6d9da16) — pins the requested behaviour.
 
 ### F6 — Version equals main's 0.9.0
 - **Severity**: WARNING
@@ -84,7 +84,7 @@ Fixture repo with `.claude/skills/rs-plan`, `.claude/skills/rs-impl_review`, `.a
 - **Location**: `.claude-plugin/plugin.json:3`, `.codex-plugin/plugin.json:3`, `README.md:145`, `USAGE.md:224`
 - **Detail**: Main is at 0.9.0 and this branch changes shipped behaviour (new hooks), so the version must be higher or installed copies never update. A hook-and-behaviour feature is a minor bump; the repo's minor series is open-ended (the test at `test_koda_hook.py:259` already covers 0.10.0 vs 0.8.0 numerically).
 - **Fix**: Set `0.10.0` in all four places (Auto; one-line reason in `fix-r1.md`). Keep `.codex-plugin/plugin.json` in main's original formatting (this branch rewrote the `keywords` and `capabilities` arrays one item per line, lines 9-15 and 24-27: pure noise against `main`); only the `version` line should differ.
-- **Decision**: FIX — explicit maintainer instruction.
+- **Decision**: FIXED (6d9da16) — explicit maintainer instruction.
 
 ### F7 — README still says Koda comes with rs-skills
 - **Severity**: WARNING
@@ -93,7 +93,7 @@ Fixture repo with `.claude/skills/rs-plan`, `.claude/skills/rs-impl_review`, `.a
 - **Location**: `README.md:29` ("Claude Code i Codex, razem z rs-skills"), `:113` (`client-setup.md        # konfiguracja zespołu: Koda + rs-skills`), and the file tree at `:114-120` where `register.tsx` is listed after `scripts/` and `tests/` under `hooks/` with a `│   ├──` connector (misordered entry, should be `register.tsx` first and `tests/` last with `└──`)
 - **Detail**: Both lines promise what F1 removes. Not covered by F2 since it is a different file.
 - **Fix**: Line 29: "Konfigurację zespołu w repozytorium klienta (Claude Code i Codex) opisuje docs/client-setup.md; skille rs-* dostarcza bundle rs-skills, który Rocksoft aktualizuje w repozytorium klienta własnymi PR-ami." Line 113 comment: "konfiguracja zespołu: Koda". Also reorder the tree under `hooks/`: `hooks.json`, `register.tsx`, `scripts/koda_hook.py`, then `tests/` as the last entry with `└──`. Check `USAGE.md` ("Routing w Claude Code i Codex") for the same promise; it has none today, change only if the fix introduces one.
-- **Decision**: FIX — consequence of the requested removal.
+- **Decision**: FIXED (6d9da16) — consequence of the requested removal.
 
 ### F8 — Plan and review artifacts still describe the distribution part
 - **Severity**: OBSERVATION
