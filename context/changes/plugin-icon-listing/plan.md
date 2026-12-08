@@ -41,9 +41,9 @@ The icon file is added, referenced in the Claude manifest, and the version is ra
 
 ### Phase 1: Plugin icon and version 0.10.1
 #### Automated
-- [x] 1.1 `sha256sum .claude-plugin/icon.png` prints 7d9bde9956c24f5e84e6e3d987ebd375b6b5c511029b4255a172648db9439186 and the file is 27476 bytes
-- [x] 1.2 `claude plugin validate --profile directory --strict --json .` reports no ICON_MISSING
-- [x] 1.3 Only the two manifests, README.md and USAGE.md changed their version to 0.10.1 and no other file outside docs/agents-md-section.md and hooks/tests/test_koda_hook.py carries 0.10.0
-- [x] 1.4 `python3 -m unittest discover -s hooks/tests` exits 0
+- [x] 1.1 `sha256sum .claude-plugin/icon.png` prints 7d9bde9956c24f5e84e6e3d987ebd375b6b5c511029b4255a172648db9439186 and the file is 27476 bytes — 2408b69
+- [x] 1.2 `claude plugin validate --profile directory --strict --json .` reports no ICON_MISSING — 2408b69
+- [x] 1.3 Only the two manifests, README.md and USAGE.md changed their version to 0.10.1 and no other file outside docs/agents-md-section.md and hooks/tests/test_koda_hook.py carries 0.10.0 — 2408b69
+- [x] 1.4 `python3 -m unittest discover -s hooks/tests` exits 0 — 2408b69
 #### Manual
 - [ ] 1.5 The Claude plugin directory listing shows the Rocksoft icon after the plugin is saved or submitted in the developer portal
