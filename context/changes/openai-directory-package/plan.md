@@ -190,16 +190,16 @@ None; no data or schema change.
 
 ### Phase 3: Tests and stack commands
 #### Automated
-- [x] 3.1 Build script tests pass
-- [x] 3.2 Hook script tests still pass (61)
-- [x] 3.3 Module tests still pass
-- [x] 3.4 Stack record names the commands
+- [x] 3.1 Build script tests pass — 896be1e
+- [x] 3.2 Hook script tests still pass (61) — 896be1e
+- [x] 3.3 Module tests still pass — 896be1e
+- [x] 3.4 Stack record names the commands — 896be1e
 
 ### Phase 4: Submission docs
 #### Automated
-- [ ] 4.1 The guide covers each required topic
-- [ ] 4.2 The guide holds no credential-like text
-- [ ] 4.3 README points to the guide
-- [ ] 4.4 Nothing outside the plan's file set changed
+- [x] 4.1 The guide covers each required topic
+- [x] 4.2 The guide holds no credential-like text
+- [x] 4.3 README points to the guide
+- [x] 4.4 Nothing outside the plan's file set changed
 #### Manual
 - [ ] 4.5 Someone who did not follow the issue can build and submit using only the guide

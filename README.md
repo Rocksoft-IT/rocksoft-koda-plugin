@@ -111,12 +111,18 @@ Uruchomi się `rs-status`: pokaże Twoje zgłoszenia i decyzje czekające na Cie
 ├── docs/
 │   ├── agents-md-section.md   # szablon sekcji AGENTS.md (+ wskazówka do CLAUDE.md)
 │   ├── client-setup.md        # konfiguracja zespołu: Koda
-│   └── flow-contract.md       # kontrakt narzędzi MCP (dla n8n)
+│   ├── flow-contract.md       # kontrakt narzędzi MCP (dla n8n)
+│   └── openai-submission.md   # paczka OpenAI Plugin Directory: budowa i zgłoszenie
 ├── hooks/
 │   ├── hooks.json             # rejestracja modułu (Claude Code) oraz hooki SessionStart i UserPromptSubmit
 │   ├── register.tsx           # moduł ukrywający blok rs-result, /rs-result
 │   ├── scripts/koda_hook.py   # mapa routingu, podpowiedź, Koda doctor, zapis wyborów
 │   └── tests/                 # testy: python3 -m unittest discover -s hooks/tests
+├── scripts/
+│   ├── build-openai-package.sh    # buduje dist/rocksoft-koda-openai-<wersja>.zip
+│   ├── build_openai_package.py    # walidacja źródeł i składanie paczki
+│   ├── openai-mcp-auth.json       # blok OAuth wstrzykiwany do .mcp.json paczki
+│   └── tests/                 # testy: python3 -m unittest discover -s scripts/tests
 ├── types/
 │   └── index.d.ts             # kontrakt stanu modułu
 ├── tests/
@@ -131,6 +137,10 @@ Uruchomi się `rs-status`: pokaże Twoje zgłoszenia i decyzje czekające na Cie
 ├── README.md
 └── USAGE.md
 ```
+
+## Paczka OpenAI Plugin Directory
+
+Zgłoszenie do katalogu pluginów OpenAI wymaga osobnej paczki ZIP (bez `hooks/`). Budowa i procedura zgłoszenia: [docs/openai-submission.md](docs/openai-submission.md). Instalacja z tego repozytorium nie zmienia się.
 
 ## Plan rozwoju
 
