@@ -16,7 +16,7 @@ Out of scope: a Codex icon, skills, hooks, `.mcp.json`, `minKodaVersion` in `doc
 ## Increments
 | # | Name | Phases | Depends on | User-visible | Status | PR |
 |---|---|---|---|---|---|---|
-| 1 | Plugin icon and version 0.10.1 | 1 | — | yes | in-progress | — |
+| 1 | Plugin icon and version 0.10.1 | 1 | — | yes | done | — |
 
 ## Phase 1: Plugin icon and version 0.10.1
 ### Overview
