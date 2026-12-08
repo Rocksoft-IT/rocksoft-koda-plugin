@@ -1,10 +1,10 @@
 ---
 change_id: openai-directory-package
 title: Plugin package passes the OpenAI Plugin Directory submission
-status: impl_reviewed
+status: archived
 created: 2026-12-08
 updated: 2026-12-08
-archived_at: null
+archived_at: 2026-12-08T13:50:05Z
 ---
 
 ## Notes
