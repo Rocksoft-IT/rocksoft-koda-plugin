@@ -197,9 +197,9 @@ None; no data or schema change.
 
 ### Phase 4: Submission docs
 #### Automated
-- [x] 4.1 The guide covers each required topic
-- [x] 4.2 The guide holds no credential-like text
-- [x] 4.3 README points to the guide
-- [x] 4.4 Nothing outside the plan's file set changed
+- [x] 4.1 The guide covers each required topic — f3ce580
+- [x] 4.2 The guide holds no credential-like text — f3ce580
+- [x] 4.3 README points to the guide — f3ce580
+- [x] 4.4 Nothing outside the plan's file set changed — f3ce580
 #### Manual
 - [ ] 4.5 Someone who did not follow the issue can build and submit using only the guide
