@@ -119,6 +119,10 @@ Uruchomi się `rs-status`: pokaże Twoje zgłoszenia i decyzje czekające na Cie
 
 Uwierzytelnianie klienta przez bramkę MCP z logowaniem Microsoft — patrz [issue #1](https://github.com/Rocksoft-IT/rocksoft-koda-plugin/issues/1) — już działa. Dostęp dla nowej organizacji wymaga ręcznej akceptacji przez Rocksoft: pierwsze logowanie zakłada wpis w stanie oczekującym, a skill informuje o tym klienta zamiast kontynuować.
 
+## Prywatność
+
+[Privacy](https://rocksoft.pl/privacy) — polityka prywatności Rocksoft Koda. Licencja: MIT, patrz plik [LICENSE](LICENSE).
+
 ## Wersja
 
-`0.8.1`
+`0.8.2`

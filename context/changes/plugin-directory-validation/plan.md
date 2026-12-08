@@ -95,12 +95,12 @@ The validator (directory profile, plain and strict) is the acceptance test; `cla
 
 ### Phase 1: Directory-ready plugin manifests
 #### Automated
-- [ ] 1.1 LICENSE exists, is the MIT text and names Rocksoft
-- [ ] 1.2 Manifests carry the new fields and are valid JSON
-- [ ] 1.3 README links the privacy page and no manifest or doc still names 0.8.1
-- [ ] 1.4 Directory profile passes: `claude plugin validate --profile directory .` exits 0
-- [ ] 1.5 Strict validation reports only ICON_MISSING
-- [ ] 1.6 Module tests pass: `claude plugin test .` reports 12 pass, 0 fail
-- [ ] 1.7 Hooks, types, tests, skills and MCP config are unchanged
+- [x] 1.1 LICENSE exists, is the MIT text and names Rocksoft
+- [x] 1.2 Manifests carry the new fields and are valid JSON
+- [x] 1.3 README links the privacy page and no manifest or doc still names 0.8.1
+- [x] 1.4 Directory profile passes: `claude plugin validate --profile directory .` exits 0
+- [x] 1.5 Strict validation reports only ICON_MISSING
+- [x] 1.6 Module tests pass: `claude plugin test .` reports 12 pass, 0 fail
+- [x] 1.7 Hooks, types, tests, skills and MCP config are unchanged
 #### Manual
 - [ ] 1.8 The PR description notes the hooks-module caveat and the privacy page prerequisite
