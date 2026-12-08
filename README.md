@@ -121,8 +121,8 @@ Uwierzytelnianie klienta przez bramkę MCP z logowaniem Microsoft — patrz [iss
 
 ## Prywatność
 
-[Privacy](https://rocksoft.pl/privacy) — polityka prywatności Rocksoft Koda. Licencja: MIT, patrz plik [LICENSE](LICENSE).
+[Privacy](https://rocksoft.pl/koda/privacy-policy/) — polityka prywatności Rocksoft Koda. Licencja: MIT, patrz plik [LICENSE](LICENSE).
 
 ## Wersja
 
-`0.8.2`
+`0.8.3`
