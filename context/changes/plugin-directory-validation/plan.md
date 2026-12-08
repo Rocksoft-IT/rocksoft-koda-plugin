@@ -35,7 +35,7 @@ One increment, one phase: every edit is small packaging metadata in six files, a
 ## Increments
 | # | Name | Phases | Depends on | User-visible | Status | PR |
 |---|---|---|---|---|---|---|
-| 1 | Directory-ready plugin manifests | 1 | — | no | pending | — |
+| 1 | Directory-ready plugin manifests | 1 | — | no | in-progress | — |
 
 ## Phase 1: Directory-ready plugin manifests
 
