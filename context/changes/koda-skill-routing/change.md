@@ -3,7 +3,7 @@ change_id: koda-skill-routing
 title: Koda routes work to the right Rocksoft skill and flags overlaps
 status: implementing
 created: 2026-11-23
-updated: 2026-11-30
+updated: 2026-12-08
 archived_at: null
 ---
 
