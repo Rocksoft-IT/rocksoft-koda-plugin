@@ -175,11 +175,11 @@ None; no data or schema change.
 
 ### Phase 1: Codex manifest metadata and version
 #### Automated
-- [ ] 1.1 Manifests are valid JSON and carry the new fields and version
-- [ ] 1.2 Documented text limits hold
-- [ ] 1.3 No manifest or doc still names 0.10.0 as the plugin version
-- [ ] 1.4 Claude directory validation is unchanged from main
-- [ ] 1.5 Claude surfaces are untouched except the version
+- [x] 1.1 Manifests are valid JSON and carry the new fields and version
+- [x] 1.2 Documented text limits hold
+- [x] 1.3 No manifest or doc still names 0.10.0 as the plugin version
+- [x] 1.4 Claude directory validation is unchanged from main
+- [x] 1.5 Claude surfaces are untouched except the version
 
 ### Phase 2: Build script
 #### Automated
