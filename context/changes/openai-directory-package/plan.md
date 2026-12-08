@@ -183,17 +183,17 @@ None; no data or schema change.
 
 ### Phase 2: Build script
 #### Automated
-- [x] 2.1 Entry point is executable and shell-valid
-- [x] 2.2 AC-04 on the repository as it is today (no assets)
-- [x] 2.3 dist/ is ignored
-- [x] 2.4 The data file matches the issue values and holds no secret
+- [x] 2.1 Entry point is executable and shell-valid — ef50096
+- [x] 2.2 AC-04 on the repository as it is today (no assets) — ef50096
+- [x] 2.3 dist/ is ignored — ef50096
+- [x] 2.4 The data file matches the issue values and holds no secret — ef50096
 
 ### Phase 3: Tests and stack commands
 #### Automated
-- [ ] 3.1 Build script tests pass
-- [ ] 3.2 Hook script tests still pass (61)
-- [ ] 3.3 Module tests still pass
-- [ ] 3.4 Stack record names the commands
+- [x] 3.1 Build script tests pass
+- [x] 3.2 Hook script tests still pass (61)
+- [x] 3.3 Module tests still pass
+- [x] 3.4 Stack record names the commands
 
 ### Phase 4: Submission docs
 #### Automated
