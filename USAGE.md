@@ -221,4 +221,4 @@ Szablon sekcji `AGENTS.md` dla zespołu: [docs/agents-md-section.md](docs/agents
 
 ## Wersja
 
-Dokument dotyczy pluginu `rocksoft-koda` w wersji `0.10.0`.
+Dokument dotyczy pluginu `rocksoft-koda` w wersji `0.10.1`.
