@@ -175,18 +175,18 @@ None; no data or schema change.
 
 ### Phase 1: Codex manifest metadata and version
 #### Automated
-- [x] 1.1 Manifests are valid JSON and carry the new fields and version
-- [x] 1.2 Documented text limits hold
-- [x] 1.3 No manifest or doc still names 0.10.0 as the plugin version
-- [x] 1.4 Claude directory validation is unchanged from main
-- [x] 1.5 Claude surfaces are untouched except the version
+- [x] 1.1 Manifests are valid JSON and carry the new fields and version — 1acce35
+- [x] 1.2 Documented text limits hold — 1acce35
+- [x] 1.3 No manifest or doc still names 0.10.0 as the plugin version — 1acce35
+- [x] 1.4 Claude directory validation is unchanged from main — 1acce35
+- [x] 1.5 Claude surfaces are untouched except the version — 1acce35
 
 ### Phase 2: Build script
 #### Automated
-- [ ] 2.1 Entry point is executable and shell-valid
-- [ ] 2.2 AC-04 on the repository as it is today (no assets)
-- [ ] 2.3 dist/ is ignored
-- [ ] 2.4 The data file matches the issue values and holds no secret
+- [x] 2.1 Entry point is executable and shell-valid
+- [x] 2.2 AC-04 on the repository as it is today (no assets)
+- [x] 2.3 dist/ is ignored
+- [x] 2.4 The data file matches the issue values and holds no secret
 
 ### Phase 3: Tests and stack commands
 #### Automated
