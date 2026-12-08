@@ -2,7 +2,7 @@
 project: rocksoft-koda
 context_type: brownfield
 created: 2026-11-12
-updated: 2026-12-01
+updated: 2026-12-08
 source: detected-from-cwd
 ---
 
@@ -10,12 +10,17 @@ source: detected-from-cwd
 
 ## Languages & Runtimes
 - TypeScript/TSX for the Claude Code hooks module that hides the `rs-result`
-  JSON block wherever a surface draws (terminal, desktop app, editor) (`hooks/hooks.json`, `hooks/register.tsx`,
-  `types/index.d.ts`, `tests/register.test.tsx`); it runs inside Claude Code,
-  so there is no compile step, package manager or lockfile. Everything else is
-  Markdown skill definitions (`skills/rs-feature/SKILL.md`) and JSON
-  configuration (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`,
-  `.mcp.json`). Codex ignores the module.
+  JSON block wherever a surface draws (terminal, desktop app, editor)
+  (`hooks/hooks.json`, `hooks/register.tsx`, `types/index.d.ts`,
+  `tests/register.test.tsx`); it runs inside Claude Code, so there is no
+  compile step, package manager or lockfile. Codex ignores the module.
+- Everything else is Markdown skill definitions (`skills/rs-feature/SKILL.md`)
+  plus JSON configuration (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`,
+  `.mcp.json`).
+- Python 3, standard library only, for the routing hook scripts under `hooks/`
+  (`hooks/scripts/koda_hook.py`) and their tests (`hooks/tests`). No
+  dependencies and no network modules; `python3` on the developer's machine is
+  the only requirement.
 
 ## Integrations
 - MCP server: Rocksoft Flow, configured in `.mcp.json` (`mcpServers.rocksoft-koda`),
@@ -31,8 +36,10 @@ source: detected-from-cwd
 ## Commands
 - `claude plugin validate .` — checks the manifests and the module wiring.
 - `claude plugin test .` — runs `tests/*.test.tsx` with the `claude-code/testing` kit.
-- No install/build commands apply; skill and manifest changes are reviewed by
-  reading the Markdown/JSON diff.
+- Test (hook scripts): `python3 -m unittest discover -s hooks/tests` (stdlib
+  `unittest`; a single class, e.g. `-k PromptTests`).
+- No install or build step; manifest and Markdown changes are reviewed by
+  reading the diff.
 
 ## Tooling
 - The plugin/marketplace manifests: Claude

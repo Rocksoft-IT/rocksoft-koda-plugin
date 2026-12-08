@@ -9,11 +9,24 @@ Plugin do Claude (Claude Desktop, claude.ai, Claude Code) i OpenAI Codex (CLI, r
 - **MCP `rocksoft-koda`** — połączenie HTTPS z `https://mcp.rocksoft.pl/koda/`, uwierzytelnione logowaniem Microsoft (konto służbowe) — w Claude Code przez `/mcp`, w Codex przez `codex mcp login rocksoft-koda`. `rs-feature` używa narzędzi `list_repositories`, `get_repository_context`, `create_feature_issue` oraz opcjonalnie `upload_attachment` (załączniki tekstowe), a `rs-status` narzędzi statusu, decyzji, wznawiania przebiegów i `send_feedback` — żadne nie przyjmuje e-maila, tożsamość klienta wstrzykuje bramka. Kontrakt: [docs/flow-contract.md](docs/flow-contract.md). Po aktualizacji pluginu konnektor zmienił nazwę — zaloguj się ponownie (w Claude Code przez `/mcp`, w Codex przez `codex mcp login rocksoft-koda`).
 - **Moduł ukrywający blok `rs-result`** — wszędzie tam, gdzie Claude Code rysuje odpowiedź (terminal, aplikacja desktopowa, edytor), odpowiedzi skilli `rs-*` nie pokazują technicznego bloku JSON `rs-result` na końcu; tekst odpowiedzi i linia `Status:` zostają. Zmienia to wyłącznie to, co jest rysowane na ekranie: zapisana wiadomość (Ctrl+O), to, co widzi model, sesje `-p` i SDK oraz Codex i czat Claude pozostają bez zmian. Blok ze statusem `blocked` albo z otwartymi pytaniami (`questions`) zostaje widoczny, podobnie jak zwykłe bloki JSON. Polecenie `/rs-result` pokazuje lub ukrywa blok (domyślnie ukryty) i odpowiada, który tryb jest aktywny.
 
-Plugin (łącznie z modułem ukrywającym blok) nie czyta ani nie zapisuje plików na komputerze klienta i nie potrzebuje gita. Cały dostęp do repozytoriów odbywa się po stronie Rocksoft Flow.
+W czacie (Claude Desktop, claude.ai, Codex cloud) plugin (łącznie z modułem ukrywającym blok) działa wyłącznie przez Rocksoft Flow: nie czyta ani nie zapisuje niczego na komputerze klienta i nie potrzebuje gita. Cały dostęp do repozytoriów odbywa się po stronie Rocksoft Flow.
+
+W Claude Code i Codex plugin ma dodatkowo hooki (`hooks/`), które czytają lokalny stan repozytorium (gałąź, otwarte zmiany w `context/changes/`, `.rocksoft/koda.json`, zainstalowane skille, komendy i agenty), żeby wybrać właściwy skill Rocksoft. Hooki niczego nie wysyłają, nie używają sieci i nie zmieniają kodu; błąd lub przekroczenie czasu nigdy nie blokuje sesji ani wiadomości. Jedyne zapisy to `.rocksoft/koda.json` (po Twojej odpowiedzi na pytanie o tryb lub o wybór skilla) oraz pliki podręczne poza repozytorium. W Codex hooki trzeba jednorazowo zaufać w `/hooks`.
+
+Co robią hooki:
+
+- **Start sesji** — krótka mapa, dokąd trafia dany rodzaj prośby, i następny krok dla otwartej zmiany.
+- **Wiadomość wygląda na pracę** („dodaj”, „popraw”, „add”, „fix”, „legg til”…) — podpowiedź, który tor uruchomić. Pytania („jak działa…?”) nie uruchamiają niczego.
+- **Tryb dostarczania** — przy pierwszej prośbie o zmianę zapytanie raz: `local` (rs-orchestrator w Twojej sesji) albo `server` (Koda buduje z issue). Odpowiedź trafia do `.rocksoft/koda.json`, wspólnego dla zespołu.
+- **Koda doctor** — raz po zmianie zestawu zainstalowanych skilli informuje, gdy repozytorium ma własne komendy pokrywające się z rs-* (np. `/preflight` i `rs-impl_review`), i pyta raz, którego użyć.
+
+Gotową sekcję do `AGENTS.md` (z podpowiedzią do `CLAUDE.md`) znajdziesz w [docs/agents-md-section.md](docs/agents-md-section.md). Pytania i pomoc: napisz do Koda na czacie albo na koda@rocksoft.pl.
 
 ## Instalacja
 
 Plugin jest dystrybuowany **wyłącznie przez to repozytorium GitHub**, które pełni rolę marketplace'u. Nie ma paczek zip do pobierania ani wgrywania; każda instalacja i aktualizacja pochodzi bezpośrednio z repozytorium.
+
+Konfigurację zespołu w repozytorium klienta (Claude Code i Codex) opisuje [docs/client-setup.md](docs/client-setup.md); skille rs-* dostarcza bundle rs-skills, który Rocksoft aktualizuje w repozytorium klienta własnymi PR-ami.
 
 ### Claude Desktop / claude.ai
 
@@ -96,10 +109,14 @@ Uruchomi się `rs-status`: pokaże Twoje zgłoszenia i decyzje czekające na Cie
 │       └── marketplace.json   # definicja marketplace (Codex)
 ├── .mcp.json                  # serwer MCP rocksoft-koda (wspólny dla Claude i Codex)
 ├── docs/
+│   ├── agents-md-section.md   # szablon sekcji AGENTS.md (+ wskazówka do CLAUDE.md)
+│   ├── client-setup.md        # konfiguracja zespołu: Koda
 │   └── flow-contract.md       # kontrakt narzędzi MCP (dla n8n)
 ├── hooks/
-│   ├── hooks.json             # rejestracja modułu (Claude Code)
-│   └── register.tsx           # moduł ukrywający blok rs-result, /rs-result
+│   ├── hooks.json             # rejestracja modułu (Claude Code) oraz hooki SessionStart i UserPromptSubmit
+│   ├── register.tsx           # moduł ukrywający blok rs-result, /rs-result
+│   ├── scripts/koda_hook.py   # mapa routingu, podpowiedź, Koda doctor, zapis wyborów
+│   └── tests/                 # testy: python3 -m unittest discover -s hooks/tests
 ├── types/
 │   └── index.d.ts             # kontrakt stanu modułu
 ├── tests/
@@ -125,4 +142,4 @@ Uwierzytelnianie klienta przez bramkę MCP z logowaniem Microsoft — patrz [iss
 
 ## Wersja
 
-`0.9.0`
+`0.10.0`
