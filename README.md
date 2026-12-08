@@ -4,11 +4,12 @@ Plugin do Claude (Claude Desktop, claude.ai, Claude Code) i OpenAI Codex (CLI, r
 
 ## Co zawiera
 
-- **Skill `rs-feature`** — jedyny punkt wejścia. Po zalogowaniu wybiera repozytorium, czyta kontekst projektu, dobiera głębokość rozmowy (quick / feature / initiative), prowadzi brainstorming i planowanie, a na końcu — po jawnym potwierdzeniu — tworzy issue przez Rocksoft Flow. Rozmowa w języku klienta, issue po angielsku.
+- **Skill `rs-feature`** — jedyny punkt wejścia. Po zalogowaniu wybiera repozytorium, czyta kontekst projektu, dobiera głębokość rozmowy (quick / feature / initiative), prowadzi brainstorming i planowanie, na życzenie dołącza pliki tekstowe jako załączniki (do 5 plików, `md`, `txt`, `csv`, `json`, `yaml`, `yml`, `xml`, `html`), a na końcu — po jawnym potwierdzeniu — tworzy issue przez Rocksoft Flow. Rozmowa w języku klienta, issue po angielsku.
 - **Skill `rs-status`** — wszystko, co dzieje się po utworzeniu issue, w czterech przepływach: status („co na mnie czeka”), decyzja w pull requeście (omówienie w Twoim czacie, potem zaakceptowanie, prośba o zmiany albo odpowiedzi na otwarte pytania), wyjaśnienie nieudanego lub zablokowanego przebiegu i jego wznowienie z Twoim komentarzem oraz opinia o pluginie lub Kodzie. Każda akcja zmieniająca coś wykonuje się dopiero po Twoim jawnym „tak” na pokazanym tekście. Skill nie scala pull requestów i nie tworzy issue.
-- **MCP `rocksoft-koda`** — połączenie HTTPS z `https://mcp.rocksoft.pl/koda/`, uwierzytelnione logowaniem Microsoft (konto służbowe) — w Claude Code przez `/mcp`, w Codex przez `codex mcp login rocksoft-koda`. `rs-feature` używa trzech narzędzi: `list_repositories`, `get_repository_context`, `create_feature_issue`, a `rs-status` narzędzi statusu, decyzji, wznawiania przebiegów i `send_feedback` — żadne nie przyjmuje e-maila, tożsamość klienta wstrzykuje bramka. Kontrakt: [docs/flow-contract.md](docs/flow-contract.md). Po aktualizacji pluginu konnektor zmienił nazwę — zaloguj się ponownie (w Claude Code przez `/mcp`, w Codex przez `codex mcp login rocksoft-koda`).
+- **MCP `rocksoft-koda`** — połączenie HTTPS z `https://mcp.rocksoft.pl/koda/`, uwierzytelnione logowaniem Microsoft (konto służbowe) — w Claude Code przez `/mcp`, w Codex przez `codex mcp login rocksoft-koda`. `rs-feature` używa narzędzi `list_repositories`, `get_repository_context`, `create_feature_issue` oraz opcjonalnie `upload_attachment` (załączniki tekstowe), a `rs-status` narzędzi statusu, decyzji, wznawiania przebiegów i `send_feedback` — żadne nie przyjmuje e-maila, tożsamość klienta wstrzykuje bramka. Kontrakt: [docs/flow-contract.md](docs/flow-contract.md). Po aktualizacji pluginu konnektor zmienił nazwę — zaloguj się ponownie (w Claude Code przez `/mcp`, w Codex przez `codex mcp login rocksoft-koda`).
+- **Moduł ukrywający blok `rs-result`** — wszędzie tam, gdzie Claude Code rysuje odpowiedź (terminal, aplikacja desktopowa, edytor), odpowiedzi skilli `rs-*` nie pokazują technicznego bloku JSON `rs-result` na końcu; tekst odpowiedzi i linia `Status:` zostają. Zmienia to wyłącznie to, co jest rysowane na ekranie: zapisana wiadomość (Ctrl+O), to, co widzi model, sesje `-p` i SDK oraz Codex i czat Claude pozostają bez zmian. Blok ze statusem `blocked` albo z otwartymi pytaniami (`questions`) zostaje widoczny, podobnie jak zwykłe bloki JSON. Polecenie `/rs-result` pokazuje lub ukrywa blok (domyślnie ukryty) i odpowiada, który tryb jest aktywny.
 
-W czacie (Claude Desktop, claude.ai, Codex cloud) plugin działa wyłącznie przez Rocksoft Flow: nie czyta ani nie zapisuje niczego na komputerze klienta i nie potrzebuje gita. Cały dostęp do repozytoriów odbywa się po stronie Rocksoft Flow.
+W czacie (Claude Desktop, claude.ai, Codex cloud) plugin (łącznie z modułem ukrywającym blok) działa wyłącznie przez Rocksoft Flow: nie czyta ani nie zapisuje niczego na komputerze klienta i nie potrzebuje gita. Cały dostęp do repozytoriów odbywa się po stronie Rocksoft Flow.
 
 W Claude Code i Codex plugin ma dodatkowo hooki (`hooks/`), które czytają lokalny stan repozytorium (gałąź, otwarte zmiany w `context/changes/`, `.rocksoft/koda.json`, zainstalowane skille, komendy i agenty), żeby wybrać właściwy skill Rocksoft. Hooki niczego nie wysyłają, nie używają sieci i nie zmieniają kodu; błąd lub przekroczenie czasu nigdy nie blokuje sesji ani wiadomości. Jedyne zapisy to `.rocksoft/koda.json` (po Twojej odpowiedzi na pytanie o tryb lub o wybór skilla) oraz pliki podręczne poza repozytorium. W Codex hooki trzeba jednorazowo zaufać w `/hooks`.
 
@@ -112,9 +113,14 @@ Uruchomi się `rs-status`: pokaże Twoje zgłoszenia i decyzje czekające na Cie
 │   ├── client-setup.md        # konfiguracja zespołu: Koda + rs-skills
 │   └── flow-contract.md       # kontrakt narzędzi MCP (dla n8n)
 ├── hooks/
-│   ├── hooks.json             # hooki SessionStart i UserPromptSubmit (Claude Code, Codex)
+│   ├── hooks.json             # rejestracja modułu (Claude Code) oraz hooki SessionStart i UserPromptSubmit
 │   ├── scripts/koda_hook.py   # mapa routingu, podpowiedź, Koda doctor, zapis wyborów
 │   └── tests/                 # testy: python3 -m unittest discover -s hooks/tests
+│   ├── register.tsx           # moduł ukrywający blok rs-result, /rs-result
+├── types/
+│   └── index.d.ts             # kontrakt stanu modułu
+├── tests/
+│   └── register.test.tsx      # testy modułu (claude plugin test .)
 ├── skills/
 │   ├── rs-feature/
 │   │   ├── SKILL.md
@@ -130,6 +136,10 @@ Uruchomi się `rs-status`: pokaże Twoje zgłoszenia i decyzje czekające na Cie
 
 Uwierzytelnianie klienta przez bramkę MCP z logowaniem Microsoft — patrz [issue #1](https://github.com/Rocksoft-IT/rocksoft-koda-plugin/issues/1) — już działa. Dostęp dla nowej organizacji wymaga ręcznej akceptacji przez Rocksoft: pierwsze logowanie zakłada wpis w stanie oczekującym, a skill informuje o tym klienta zamiast kontynuować.
 
+## Prywatność
+
+[Privacy](https://rocksoft.pl/koda/privacy-policy/) — polityka prywatności Rocksoft Koda. Licencja: MIT, patrz plik [LICENSE](LICENSE).
+
 ## Wersja
 
-`0.8.0`
+`0.9.0`

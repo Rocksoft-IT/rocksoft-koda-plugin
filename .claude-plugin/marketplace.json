@@ -3,6 +3,7 @@
   "owner": {
     "name": "Rocksoft"
   },
+  "description": "Rocksoft Koda turns client feature requests into ready-to-build GitHub issues through the Rocksoft Flow MCP server.",
   "plugins": [
     {
       "name": "rocksoft-koda",
