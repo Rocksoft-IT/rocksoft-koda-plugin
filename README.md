@@ -142,4 +142,4 @@ Uwierzytelnianie klienta przez bramkę MCP z logowaniem Microsoft — patrz [iss
 
 ## Wersja
 
-`0.10.0`
+`0.10.1`
