@@ -6,6 +6,7 @@ exactly as below so downstream tooling can rely on them. Omit a section that
 does not apply to the track — never leave an empty header. Always English.
 
 Minimum for every track: Summary · Scope · Acceptance criteria · Metadata.
+Attachments is optional on every track: present only when the client attached files.
 
 ## Title
 
@@ -97,6 +98,16 @@ user meets it in the flow. No components, no implementation.
 - Existing integrations, APIs, data contracts, migrations, and compatibility
   guarantees this change must respect.
 - Behavior that must keep working exactly as today.
+
+## Attachments
+
+<!-- only when the client attached files in rs-feature; omit otherwise. Lists only this repository's files -->
+- `<name>` — <one-line description> — `context/attachments/<issue-number>/<name>`
+
+The file content is not in this body; each file is uploaded with
+`upload_attachment` before the issue is created, and the files are committed
+to the repository at the paths above after the issue is created.
+`<issue-number>` stays a literal placeholder in the draft.
 
 ## Non-functional requirements
 
