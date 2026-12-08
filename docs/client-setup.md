@@ -1,9 +1,10 @@
-# Client setup: Koda with rs-skills in a repository
+# Client setup: Koda in a repository
 
-One-time setup so every developer who clones a client repository gets Koda and
-the Rocksoft rs-* skills (plan, implement, review, archive) without installing
-anything by hand or naming a skill. Koda lists `rs-skills` in its own
-marketplace, so adding the Koda marketplace is the only source you configure.
+One-time setup so every developer who clones a client repository gets Koda
+without installing anything by hand. The rs-* skills (plan, implement, review,
+archive) are not part of this guide: they come from the rs-skills bundle
+(`.claude/skills`, `.agents/skills`), which Rocksoft keeps updated in the client
+repository through its own update PRs. This guide covers Koda only.
 
 Chat hosts (Claude Desktop, claude.ai) are not covered here: they use Koda
 through Rocksoft Flow only, see the README.
@@ -31,9 +32,6 @@ Add this to `.claude/settings.json` in the client repository:
 }
 ```
 
-`rocksoft-koda` declares `rs-skills` as a dependency, so installing Koda brings
-rs-skills with it; there is no second plugin to enable.
-
 ### Per developer, once per clone
 
 `enabledPlugins` alone does not install anything. Each developer runs:
@@ -54,18 +52,12 @@ claude plugin install rocksoft-koda@rocksoft-koda
 
 ## Codex
 
-Codex plugins have no dependencies, so both packages are listed in the Koda
-marketplace and both are enabled.
-
 ### Project config (committed)
 
 Add this to `.codex/config.toml`:
 
 ```toml
 [plugins."rocksoft-koda@rocksoft-koda"]
-enabled = true
-
-[plugins."rs-skills@rocksoft-koda"]
 enabled = true
 ```
 
@@ -74,7 +66,6 @@ enabled = true
 ```bash
 codex plugin marketplace add Rocksoft-IT/rocksoft-koda-plugin
 codex plugin add rocksoft-koda@rocksoft-koda
-codex plugin add rs-skills@rocksoft-koda
 codex mcp login rocksoft-koda
 ```
 
@@ -95,9 +86,3 @@ Codex has no auto-update. Upgrade the marketplace and start a new session:
 ```bash
 codex plugin marketplace upgrade rocksoft-koda
 ```
-
-## Pinned release
-
-The `rs-skills` entry in both Koda marketplaces is pinned to a release tag of
-the rs-skills distribution repository. Rocksoft bumps that tag, together with the
-Koda plugin version, when a new rs-skills release is published.

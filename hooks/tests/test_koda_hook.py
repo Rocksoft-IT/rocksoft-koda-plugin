@@ -102,7 +102,7 @@ class SessionStartTests(HookCase):
         self.assertIn("no open change", text)
         self.assertIn("answer normally", text)
         self.assertIn("rs-feature", text)
-        self.assertIn("rs-skills:rs-orchestrator", text)
+        self.assertIn("the `rs-orchestrator` agent", text)
         self.assertLessEqual(len(text.splitlines()), 25)
 
     def test_map_with_open_changes_names_the_next_step(self):
@@ -256,10 +256,20 @@ class UpgradeReminderTests(HookCase):
 
     def test_numeric_comparison_not_lexical(self):
         self.init_repo()
-        # 0.10.0 is newer than 0.8.0 although it sorts before it as text.
+        # 0.10.0 is newer than 0.8.0 although it sorts before it as text. Run a copy of
+        # the script under a plugin root that says 0.8.0, so the case does not move
+        # with the shipped version.
+        root = self.tmp / "plugin"
+        (root / "hooks" / "scripts").mkdir(parents=True)
+        (root / ".claude-plugin").mkdir()
+        shutil.copy(SCRIPT, root / "hooks" / "scripts" / "koda_hook.py")
+        (root / ".claude-plugin" / "plugin.json").write_text('{"version": "0.8.0"}')
         self.write_koda_json({"version": 1, "minKodaVersion": "0.10.0"})
-        text = self.context_of(self.session_start(PLUGIN_ROOT=str(PLUGIN_ROOT)))
-        self.assertIn(self.COMMAND, text)
+        result = subprocess.run(
+            [sys.executable, "-I", str(root / "hooks" / "scripts" / "koda_hook.py"), "session-start"],
+            input=json.dumps({"cwd": str(self.repo)}), capture_output=True, text=True,
+            cwd=self.repo, env=self.env(PLUGIN_ROOT=str(root)), timeout=30)
+        self.assertIn(self.COMMAND, self.context_of(result))
 
 
 class DoctorTests(HookCase):
@@ -360,6 +370,63 @@ class DoctorTests(HookCase):
         (other / ".claude" / "commands" / "preflight.md").write_text("x")
         text = self.context_of(self.session_start({"cwd": str(other)}))
         self.assertIn("Koda doctor", text)
+
+
+class BundleTests(HookCase):
+    """rs-* skills installed by the rs-skills bundle (in the repo, no plugin cache)."""
+
+    NOTE = "no rs-* skills were detected"
+    LOCATIONS = ((".claude", "skills"), (".agents", "skills"))
+
+    def add_bundle_skill(self, host, folder, name):
+        skill = self.repo / host / folder / name
+        skill.mkdir(parents=True, exist_ok=True)
+        (skill / "SKILL.md").write_text("---\nname: %s\ndescription: rs skill\n---\n" % name)
+
+    def add_repo_command(self, name, description="Run the checks"):
+        folder = self.repo / ".claude" / "commands"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / (name + ".md")).write_text("---\ndescription: %s\n---\nbody\n" % description)
+
+    def test_bundle_skills_count_as_installed_rs_skills(self):
+        for host, folder in self.LOCATIONS:
+            with self.subTest(location=host):
+                self.setUp()
+                self.init_repo()
+                self.add_bundle_skill(host, folder, "rs-plan")
+                self.assertNotIn(self.NOTE, self.context_of(self.session_start()))
+
+    def test_bundle_skill_overlap_is_reported_and_asked_once(self):
+        for host, folder in self.LOCATIONS:
+            with self.subTest(location=host):
+                self.setUp()
+                self.init_repo()
+                self.add_bundle_skill(host, folder, "rs-impl_review")
+                self.add_repo_command("preflight", "pre-flight code review")
+                text = self.context_of(self.session_start())
+                self.assertEqual(text.count("Koda doctor"), 1)
+                self.assertIn("preflight", text)
+                self.assertIn("rs-impl_review", text)
+                self.assertNotIn(self.NOTE, text)
+                hint = self.context_of(self.run_script(
+                    "prompt", stdin=json.dumps({"cwd": str(self.repo),
+                                                "prompt": "please review the code"}),
+                    env=self.env()))
+                self.assertIn("Ask the user ONE question", hint)
+                self.assertIn("rs-impl_review", hint)
+
+    def test_bundle_skill_is_never_the_repo_side_of_an_overlap(self):
+        self.init_repo()
+        self.add_bundle_skill(".claude", "skills", "rs-impl_review")
+        self.add_bundle_skill(".agents", "skills", "rs-plan")
+        self.assertNotIn("Koda doctor", self.context_of(self.session_start()))
+
+    def test_empty_fixture_still_shows_the_missing_note(self):
+        self.init_repo()
+        text = self.context_of(self.session_start())
+        self.assertIn(self.NOTE, text)
+        self.assertIn("koda@rocksoft.pl", text)
+        self.assertNotIn("client-setup", text)
 
 
 class RecordTests(HookCase):
@@ -479,7 +546,8 @@ class PromptTests(HookCase):
         after = self.hint("add a login page")
         self.assertNotIn("Ask the user ONCE", after)
         self.assertNotIn("record mode", after)
-        self.assertIn("rs-skills:rs-orchestrator", after)
+        self.assertIn("the `rs-orchestrator` agent", after)
+        self.assertNotIn("rs-skills:rs-orchestrator", after)
 
     def test_server_mode_routes_to_rs_feature_silently(self):
         self.init_repo()
@@ -494,7 +562,8 @@ class PromptTests(HookCase):
         self.init_repo()
         self.write_koda_json({"version": 1, "mode": "local"})
         text = self.hint("fix the invoice total rounding")
-        self.assertIn("rs-skills:rs-orchestrator", text)
+        self.assertIn("the `rs-orchestrator` agent", text)
+        self.assertNotIn("rs-skills:rs-orchestrator", text)
         self.assertIn("Request:", text)
         self.assertNotIn("rs-feature", text)
 

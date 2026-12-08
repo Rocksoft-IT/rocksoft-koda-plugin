@@ -26,7 +26,7 @@ Gotową sekcję do `AGENTS.md` (z podpowiedzią do `CLAUDE.md`) znajdziesz w [do
 
 Plugin jest dystrybuowany **wyłącznie przez to repozytorium GitHub**, które pełni rolę marketplace'u. Nie ma paczek zip do pobierania ani wgrywania; każda instalacja i aktualizacja pochodzi bezpośrednio z repozytorium.
 
-Konfigurację zespołu w repozytorium klienta (Claude Code i Codex, razem z rs-skills) opisuje [docs/client-setup.md](docs/client-setup.md).
+Konfigurację zespołu w repozytorium klienta (Claude Code i Codex) opisuje [docs/client-setup.md](docs/client-setup.md); skille rs-* dostarcza bundle rs-skills, który Rocksoft aktualizuje w repozytorium klienta własnymi PR-ami.
 
 ### Claude Desktop / claude.ai
 
@@ -110,13 +110,13 @@ Uruchomi się `rs-status`: pokaże Twoje zgłoszenia i decyzje czekające na Cie
 ├── .mcp.json                  # serwer MCP rocksoft-koda (wspólny dla Claude i Codex)
 ├── docs/
 │   ├── agents-md-section.md   # szablon sekcji AGENTS.md (+ wskazówka do CLAUDE.md)
-│   ├── client-setup.md        # konfiguracja zespołu: Koda + rs-skills
+│   ├── client-setup.md        # konfiguracja zespołu: Koda
 │   └── flow-contract.md       # kontrakt narzędzi MCP (dla n8n)
 ├── hooks/
 │   ├── hooks.json             # rejestracja modułu (Claude Code) oraz hooki SessionStart i UserPromptSubmit
+│   ├── register.tsx           # moduł ukrywający blok rs-result, /rs-result
 │   ├── scripts/koda_hook.py   # mapa routingu, podpowiedź, Koda doctor, zapis wyborów
 │   └── tests/                 # testy: python3 -m unittest discover -s hooks/tests
-│   ├── register.tsx           # moduł ukrywający blok rs-result, /rs-result
 ├── types/
 │   └── index.d.ts             # kontrakt stanu modułu
 ├── tests/
@@ -142,4 +142,4 @@ Uwierzytelnianie klienta przez bramkę MCP z logowaniem Microsoft — patrz [iss
 
 ## Wersja
 
-`0.9.0`
+`0.10.0`

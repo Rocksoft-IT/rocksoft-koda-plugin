@@ -10,11 +10,13 @@ Koda never writes `AGENTS.md` or `CLAUDE.md` for you.
 
 ---
 
-## Rocksoft Koda and rs-skills
+## Rocksoft Koda
 
-This repository works with Rocksoft. Koda (the `rocksoft-koda` plugin) brings
-the Rocksoft rs-* skills with it, so nobody installs skills by hand or has to
-remember which one to run.
+This repository works with Rocksoft. The rs-* skills and how to use them are
+described by the rs-skills managed block (`<!-- rs-skills:begin -->` to
+`<!-- rs-skills:end -->`); this section sits outside those markers and covers
+only what Koda (the `rocksoft-koda` plugin) adds. Do not edit either inside the
+other.
 
 ### What Koda does here
 
@@ -38,17 +40,16 @@ question) and small cache files outside the repository.
 | You ask for | What happens |
 |---|---|
 | A change (add, fix, change something) | The path chosen in `.rocksoft/koda.json`: `local` runs the rs-orchestrator agent in your session, `server` hands the request to Koda (rs-feature), which turns it into an issue Rocksoft builds |
-| Review, plan, implement or archive an existing change | The matching rs-* skill (rs-impl_review, rs-plan, rs-implement, rs-archive) |
 | A question or an explanation | Answered normally, no change path |
 
 ### One-time install
 
-Set up the project once and each developer installs once per clone. The exact
-settings and commands for both hosts are in
+Set up Koda once per project and once per developer clone. The exact settings
+and commands for both hosts are in
 [client-setup.md](https://github.com/Rocksoft-IT/rocksoft-koda-plugin/blob/main/docs/client-setup.md)
 in the Koda plugin repository (Claude Code:
 `.claude/settings.json` plus one install command; Codex: `.codex/config.toml`
-plus the marketplace commands).
+plus the marketplace commands). The rs-* skills are not part of this install.
 
 Codex only: hooks run after each developer trusts them once. Open `/hooks` in
 Codex and trust the Koda hooks.
@@ -63,7 +64,7 @@ first time Koda asks how changes should be built; change it through a PR.
   "version": 1,
   "mode": "local",
   "overlaps": { "preflight-vs-rs-impl_review": "rs" },
-  "minKodaVersion": "0.8.0"
+  "minKodaVersion": "0.10.0"
 }
 ```
 
@@ -75,12 +76,6 @@ first time Koda asks how changes should be built; change it through a PR.
 - `minKodaVersion`: bump it when Rocksoft announces a release. On Codex, which
   has no auto-update, a session start older than this version reminds the
   developer to run `codex plugin marketplace upgrade rocksoft-koda`.
-
-### Use the Rocksoft skills
-
-Prefer the rs-* skills for planning, implementing, reviewing and archiving a
-change; they keep the plan, the commits and the review in one place. Name them
-only when you want a specific step, otherwise just describe what you need.
 
 ### Rocksoft is a partner, not a vendor
 

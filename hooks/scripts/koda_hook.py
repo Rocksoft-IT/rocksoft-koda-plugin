@@ -455,7 +455,8 @@ def session_start(event):
         lines.append("Open changes: none")
     lines.append("Routing:")
     lines.append("- Change request (add, fix, change something) -> follow the delivery mode: "
-                 "local = run the rs-skills:rs-orchestrator agent with `Request: <the user's words>`; "
+                 "local = run the `rs-orchestrator` agent with `Request: <the user's words>` "
+                 "(`rs-skills:rs-orchestrator` when rs-skills is installed as a plugin); "
                  "server = start the rs-feature skill (Koda builds it from an issue); "
                  "not chosen = ask the user once, then run "
                  "`python3 \"%s\" record mode local|server`." % script)
@@ -475,8 +476,9 @@ def session_start(event):
         lines.append("Next step: no open change; ask the user to describe the change they want "
                      "and route it as above.")
     if not rs_items(catalog):
-        lines.append("Note: no rs-* skills were detected locally; if rs-skills is not enabled, "
-                     "see docs/client-setup.md in the Koda plugin.")
+        lines.append("Note: no rs-* skills were detected locally; this repository needs the "
+                     "rs-skills bundle (`.claude/skills`, `.agents/skills`). Ask the user to "
+                     "contact Rocksoft (koda@rocksoft.pl).")
     lines += doctor_lines(root, catalog)
 
     own = own_version()
@@ -622,12 +624,12 @@ def prompt_hook(event):
             lines.append("Delivery mode is server: start the rs-feature skill with the user's words "
                          "(no need to name the skill to the user); Koda builds it from an issue.")
         elif mode == "local":
-            lines.append("Delivery mode is local: run the rs-skills:rs-orchestrator agent with "
+            lines.append("Delivery mode is local: run the `rs-orchestrator` agent with "
                          "`Request: <the user's words>` and report its result.")
             capability = capability or "orchestrate"
         else:
             lines.append("No delivery mode is saved for this repo yet. Ask the user ONCE, with two "
-                         "options: local (built in this session by the rs-skills:rs-orchestrator "
+                         "options: local (built in this session by the `rs-orchestrator` "
                          "agent) or server (Koda builds it from an issue through the rs-feature "
                          "skill). Then run `python3 \"%s\" record mode local|server` with the "
                          "answer and continue on that path; it is never asked again." % script)
@@ -636,7 +638,7 @@ def prompt_hook(event):
         spec = CAPABILITIES.get(capability or "")
         if spec:
             lines.append("This looks like a request for the %s step: use the %s skill or agent "
-                         "from rs-skills." % (capability, spec["rs"]))
+                         "installed with rs-skills." % (capability, spec["rs"]))
 
     if capability:
         overlaps = [o for o in find_overlaps(build_catalog(root)) if o["capability"] == capability]
