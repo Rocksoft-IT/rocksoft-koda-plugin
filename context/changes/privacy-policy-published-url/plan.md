@@ -40,9 +40,9 @@ The manifest and the README link the placeholder URL; both move to the published
 
 ### Phase 1: Point to the published privacy policy, release 0.8.3
 #### Automated
-- [x] 1.1 `python3 -c "import json;c=json.load(open('.claude-plugin/plugin.json'));x=json.load(open('.codex-plugin/plugin.json'));assert c['privacyPolicyUrl']=='https://rocksoft.pl/koda/privacy-policy/' and c['version']==x['version']=='0.8.3'"` exits 0
-- [x] 1.2 `grep -q '\[Privacy\](https://rocksoft.pl/koda/privacy-policy/)' README.md && ! grep -rqE 'rocksoft\.pl/privacy([^-]|$)' README.md USAGE.md .claude-plugin .codex-plugin skills hooks .mcp.json` exits 0
-- [x] 1.3 `grep -q '^`0.8.3`$' README.md && grep -q 'wersji `0.8.3`' USAGE.md && ! grep -rq '0\.8\.2' README.md USAGE.md .claude-plugin .codex-plugin` exits 0
-- [x] 1.4 `claude plugin validate --profile directory --strict .` reports no `PRIVACY_URL_MISSING` and no finding other than the known `ICON_MISSING`
+- [x] 1.1 `python3 -c "import json;c=json.load(open('.claude-plugin/plugin.json'));x=json.load(open('.codex-plugin/plugin.json'));assert c['privacyPolicyUrl']=='https://rocksoft.pl/koda/privacy-policy/' and c['version']==x['version']=='0.8.3'"` exits 0 — e9c877d
+- [x] 1.2 `grep -q '\[Privacy\](https://rocksoft.pl/koda/privacy-policy/)' README.md && ! grep -rqE 'rocksoft\.pl/privacy([^-]|$)' README.md USAGE.md .claude-plugin .codex-plugin skills hooks .mcp.json` exits 0 — e9c877d
+- [x] 1.3 `grep -q '^`0.8.3`$' README.md && grep -q 'wersji `0.8.3`' USAGE.md && ! grep -rq '0\.8\.2' README.md USAGE.md .claude-plugin .codex-plugin` exits 0 — e9c877d
+- [x] 1.4 `claude plugin validate --profile directory --strict .` reports no `PRIVACY_URL_MISSING` and no finding other than the known `ICON_MISSING` — e9c877d
 #### Manual
 - [ ] 1.5 The `Privacy` link in the README opens the published policy page
