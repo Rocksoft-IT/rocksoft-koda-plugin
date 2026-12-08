@@ -1,9 +1,10 @@
 ---
 change_id: rs-feature-attachments
 title: Clients can attach text files to a feature request
-status: impl_reviewed
+status: archived
 created: 2026-12-06
 updated: 2026-12-08
+archived_at: 2026-12-08T09:28:08Z
 ---
 
 ## Notes
