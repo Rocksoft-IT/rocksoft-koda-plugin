@@ -1,10 +1,10 @@
 ---
 change_id: privacy-policy-published-url
 title: Plugin points to the published Rocksoft Koda privacy policy
-status: impl_reviewed
+status: archived
 created: 2026-12-08
 updated: 2026-12-08
-archived_at: null
+archived_at: 2026-12-08T08:57:51Z
 ---
 
 ## Notes
