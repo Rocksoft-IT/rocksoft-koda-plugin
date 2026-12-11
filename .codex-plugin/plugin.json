@@ -1,6 +1,6 @@
 {
   "name": "rocksoft-koda",
-  "version": "0.10.2",
+  "version": "0.10.3",
   "license": "MIT",
   "description": "Rocksoft Koda for Claude and Codex — the rs-feature skill turns a client's feature or change request into a ready-to-build GitHub issue in their repository, through the Rocksoft Flow MCP server.",
   "author": {
@@ -21,8 +21,8 @@
     "capabilities": ["Interactive", "Write"],
     "websiteURL": "https://rocksoft.pl/koda/",
     "privacyPolicyURL": "https://rocksoft.pl/koda/privacy-policy/",
-    "termsOfServiceURL": "https://rocksoft.pl/koda/terms-of-service/",
-    "supportURL": "https://rocksoft.pl/koda/support/",
+    "termsOfServiceURL": "https://rocksoft.pl/koda/privacy-policy/",
+    "supportURL": "https://rocksoft.pl/contact/",
     "logo": "./assets/logo.png",
     "composerIcon": "./assets/icon.png",
     "defaultPrompt": [
