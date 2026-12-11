@@ -31,13 +31,13 @@ Before the build can succeed:
 1. `assets/logo.png` and `assets/icon.png` exist: square, PNG or SVG, at least
    48 x 48 px (at most 4096), at most 5 MiB each. The manifest points to them
    as `./assets/logo.png` and `./assets/icon.png`.
-2. The pages behind the listing links are live:
-   `https://rocksoft.pl/koda/terms-of-service/` and
-   `https://rocksoft.pl/koda/support/` (the privacy policy and website pages
-   already exist).
+2. The pages behind the listing links are live. Terms of service point to the
+   Rocksoft Koda privacy policy (`https://rocksoft.pl/koda/privacy-policy/`)
+   and support points to the contact form (`https://rocksoft.pl/contact/`).
 3. `extensions["com.openai"].review.demo_recording_url` in
-   `.codex-plugin/plugin.json` is replaced by the real walkthrough recording.
-   The build only warns while the placeholder on `example.com` is there.
+   `.codex-plugin/plugin.json` points to the walkthrough recording
+   (https://youtu.be/GxsBK-PRRnI). The build warns if it is ever reset to a
+   placeholder on `example.com`.
 4. Decide `extensions["com.openai"].publication.countries`. It is omitted
    today, so OpenAI's default targeting applies.
 5. The review test cases name tools that come from the issue draft; check
