@@ -1,6 +1,6 @@
 {
   "name": "rocksoft-koda",
-  "version": "0.10.3",
+  "version": "0.10.4",
   "license": "MIT",
   "description": "Rocksoft Koda for Claude and Codex — the rs-feature skill turns a client's feature or change request into a ready-to-build GitHub issue in their repository, through the Rocksoft Flow MCP server.",
   "author": {
@@ -57,13 +57,13 @@
               "description": "Explaining and resuming a failed run",
               "prompt": "Why did the run for the newsletter signup stop? Resume it and tell it to place the form in the footer.",
               "tools_triggered": "explain_run, resume_run",
-              "expected_behavior": "Explains the cause in plain language and resumes the run with the comment after confirmation."
+              "expected_behavior": "Explains the cause in plain language. If the client may restart it, says how many restarts are left (a client restart is limited) and resumes the run with the comment after confirmation; a stalled run is explained as restarted by Rocksoft's team, with no resume attempted."
             },
             {
-              "description": "Sending feedback about the plugin to Rocksoft",
-              "prompt": "Send feedback to Rocksoft: the brainstorm asked one question too many.",
-              "tools_triggered": "send_feedback",
-              "expected_behavior": "Shows the feedback text and sends it after confirmation."
+              "description": "Answering Koda's open question",
+              "prompt": "Koda asked me something about the CSV export, answer that we want semicolons.",
+              "tools_triggered": "get_decision_context, resume_run",
+              "expected_behavior": "Shows the question and the exact answer text, and sends the answer only after an explicit yes."
             }
           ],
           "negative": [
