@@ -1,0 +1,16 @@
+{
+  "server": "rocksoft-koda",
+  "auth": {
+    "type": "oauth",
+    "authorizationUrl": "https://mcp.rocksoft.pl/authorize",
+    "tokenUrl": "https://mcp.rocksoft.pl/token",
+    "registrationUrl": "https://mcp.rocksoft.pl/register",
+    "client": {
+      "mode": "dcr"
+    },
+    "baseScopes": [
+      "api://8a265f85-d5a0-4abd-b9be-de7ede6518a2/mcp.access",
+      "offline_access"
+    ]
+  }
+}

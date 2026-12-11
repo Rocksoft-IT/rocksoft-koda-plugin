@@ -1,6 +1,6 @@
 {
   "name": "rocksoft-koda",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
   "privacyPolicyUrl": "https://rocksoft.pl/koda/privacy-policy/",

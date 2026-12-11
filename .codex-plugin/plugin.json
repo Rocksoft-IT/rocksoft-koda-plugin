@@ -1,11 +1,14 @@
 {
   "name": "rocksoft-koda",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "license": "MIT",
   "description": "Rocksoft Koda for Claude and Codex — the rs-feature skill turns a client's feature or change request into a ready-to-build GitHub issue in their repository, through the Rocksoft Flow MCP server.",
   "author": {
-    "name": "Rocksoft"
+    "name": "Rocksoft",
+    "url": "https://rocksoft.pl"
   },
+  "homepage": "https://rocksoft.pl/koda/",
+  "repository": "https://github.com/Rocksoft-IT/rocksoft-koda-plugin",
   "keywords": ["rocksoft", "rs-feature", "feature-request", "discovery", "mcp"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
@@ -16,9 +19,74 @@
     "developerName": "Rocksoft",
     "category": "Productivity",
     "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://rocksoft.pl/koda/",
+    "privacyPolicyURL": "https://rocksoft.pl/koda/privacy-policy/",
+    "termsOfServiceURL": "https://rocksoft.pl/koda/terms-of-service/",
+    "supportURL": "https://rocksoft.pl/koda/support/",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/icon.png",
     "defaultPrompt": [
       "I want to add a new feature to our project",
       "We need to change how an existing screen works"
     ]
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "New feature request turned into a GitHub issue",
+              "prompt": "Add a contact form to the homepage of our website.",
+              "tools_triggered": "list_repositories, get_repository_context, create_feature_issue",
+              "expected_behavior": "Asks clarifying questions, shows the full draft issue, and creates it only after an explicit yes. It then returns the issue link."
+            },
+            {
+              "description": "Status of the client's open requests",
+              "prompt": "What's waiting for me? Show me where my requests stand.",
+              "tools_triggered": "list_my_issues",
+              "expected_behavior": "Lists the client's open requests with their state and flags what needs the client's decision."
+            },
+            {
+              "description": "Reviewing and approving a pull request",
+              "prompt": "Walk me through the pull request for the contact form and approve it.",
+              "tools_triggered": "get_decision_context, decide_increment",
+              "expected_behavior": "Summarises the change, shows the exact decision text, and approves only after an explicit yes."
+            },
+            {
+              "description": "Explaining and resuming a failed run",
+              "prompt": "Why did the run for the newsletter signup stop? Resume it and tell it to place the form in the footer.",
+              "tools_triggered": "explain_run, resume_run",
+              "expected_behavior": "Explains the cause in plain language and resumes the run with the comment after confirmation."
+            },
+            {
+              "description": "Sending feedback about the plugin to Rocksoft",
+              "prompt": "Send feedback to Rocksoft: the brainstorm asked one question too many.",
+              "tools_triggered": "send_feedback",
+              "expected_behavior": "Shows the feedback text and sends it after confirmation."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General coding question unrelated to Koda",
+              "prompt": "Write a Python function that sorts a list of dictionaries by date."
+            },
+            {
+              "description": "Weather question unrelated to Koda",
+              "prompt": "What's the weather in Warsaw tomorrow?"
+            },
+            {
+              "description": "General explanation of GitHub concepts, no request to act",
+              "prompt": "Explain the difference between a GitHub issue and a pull request."
+            }
+          ]
+        },
+        "demo_recording_url": "https://example.com/replace-with-demo-recording",
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Adds the OpenAI Plugin Directory package: listing links, review test cases and release notes. No change in behaviour."
+      }
+    }
   }
 }

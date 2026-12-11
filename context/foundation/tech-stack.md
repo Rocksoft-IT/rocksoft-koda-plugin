@@ -18,9 +18,10 @@ source: detected-from-cwd
   plus JSON configuration (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`,
   `.mcp.json`).
 - Python 3, standard library only, for the routing hook scripts under `hooks/`
-  (`hooks/scripts/koda_hook.py`) and their tests (`hooks/tests`). No
-  dependencies and no network modules; `python3` on the developer's machine is
-  the only requirement.
+  (`hooks/scripts/koda_hook.py`) and their tests (`hooks/tests`), and for the
+  OpenAI package build under `scripts/` (`scripts/build_openai_package.py`) and
+  its tests (`scripts/tests`). No dependencies and no network modules;
+  `python3` on the developer's machine is the only requirement.
 
 ## Integrations
 - MCP server: Rocksoft Flow, configured in `.mcp.json` (`mcpServers.rocksoft-koda`),
@@ -38,8 +39,12 @@ source: detected-from-cwd
 - `claude plugin test .` — runs `tests/*.test.tsx` with the `claude-code/testing` kit.
 - Test (hook scripts): `python3 -m unittest discover -s hooks/tests` (stdlib
   `unittest`; a single class, e.g. `-k PromptTests`).
-- No install or build step; manifest and Markdown changes are reviewed by
-  reading the diff.
+- Build the OpenAI Plugin Directory package: `scripts/build-openai-package.sh`
+  (writes `dist/rocksoft-koda-openai-<version>.zip`; needs `assets/logo.png` and
+  `assets/icon.png`; validates the sources and the ZIP, stdlib `python3` only).
+- Test (build script): `python3 -m unittest discover -s scripts/tests`.
+- No install step; manifest and Markdown changes are reviewed by reading the
+  diff.
 
 ## Tooling
 - The plugin/marketplace manifests: Claude
