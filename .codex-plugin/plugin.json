@@ -1,6 +1,6 @@
 {
   "name": "rocksoft-koda",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "license": "MIT",
   "description": "Rocksoft Koda for Claude and Codex — the rs-feature skill turns a client's feature or change request into a ready-to-build GitHub issue in their repository, through the Rocksoft Flow MCP server.",
   "author": {
@@ -37,7 +37,7 @@
           "positive": [
             {
               "description": "New feature request turned into a GitHub issue",
-              "prompt": "I want to add a CSV export button to the orders list in our app.",
+              "prompt": "Add a contact form to the homepage of our website.",
               "tools_triggered": "list_repositories, get_repository_context, create_feature_issue",
               "expected_behavior": "Asks clarifying questions, shows the full draft issue, and creates it only after an explicit yes. It then returns the issue link."
             },
@@ -49,13 +49,13 @@
             },
             {
               "description": "Reviewing and approving a pull request",
-              "prompt": "Walk me through the pull request for the CSV export and approve it.",
+              "prompt": "Walk me through the pull request for the contact form and approve it.",
               "tools_triggered": "get_decision_context, decide_increment",
               "expected_behavior": "Summarises the change, shows the exact decision text, and approves only after an explicit yes."
             },
             {
               "description": "Explaining and resuming a failed run",
-              "prompt": "Why did the run for my login page change stop? Resume it and tell it to reuse the existing date picker.",
+              "prompt": "Why did the run for the newsletter signup stop? Resume it and tell it to place the form in the footer.",
               "tools_triggered": "explain_run, resume_run",
               "expected_behavior": "Explains the cause in plain language and resumes the run with the comment after confirmation."
             },
