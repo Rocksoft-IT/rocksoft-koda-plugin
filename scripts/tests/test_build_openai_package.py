@@ -129,9 +129,16 @@ class GoodBuildTests(Fixture):
         self.assertEqual(first, second)
 
     def test_placeholder_demo_url_only_warns(self):
+        self.codex(lambda d: d["extensions"]["com.openai"]["review"].update(
+            demo_recording_url="https://example.com/replace-with-demo-recording"))
         warnings = []
         self.assertEqual(bop.collect_problems(self.root, warnings), [])
         self.assertTrue(any("demo_recording_url" in w for w in warnings))
+
+    def test_real_demo_url_does_not_warn(self):
+        warnings = []
+        self.assertEqual(bop.collect_problems(self.root, warnings), [])
+        self.assertFalse(any("demo_recording_url" in w for w in warnings))
 
     def test_svg_icon_is_accepted(self):
         (self.root / "assets/icon.png").unlink()
