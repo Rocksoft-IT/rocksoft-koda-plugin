@@ -29,6 +29,21 @@ Goal: show the client their issues and pending decisions in plain language,
        nothing needed from you";
      - **in progress** (`planning`, `in_progress`);
      - **done recently** (`done`, shipped in the last 30 days).
+   - **Local work** (the `local_work` array of a repository, when present and
+     not empty): work the team did in local sessions on a developer's
+     machine. Show it inside the same groups, never in a separate view, and
+     mark every such line as local ("local work" / "praca lokalna"):
+     - `status: open` goes under **in progress**;
+     - `status: merged` goes under **done recently**;
+     - `status: closed` (closed without merging) is left out;
+     - it is never under **waiting for you**: nothing there is the client's
+       to decide.
+     Per local item: a short readable name (the matching issue's title when
+     `issue` matches an item of the list, otherwise `change_id` read as plain
+     words, never the raw id), the step ("step 2 of 3") when `of` is known,
+     who did it (`author`) and the `pr_url` link when it is not null. If the
+     result carries no `local_work`, or it is empty everywhere, the answer is
+     exactly the same as without it: no error, no empty heading, no remark.
    - Per item: its title, one line saying where it stands, and its link. For
      the line use the item's `status_text` (Cezar's own words, already in the
      client's language when `lang` was passed), kept plain; the link is shown
@@ -48,6 +63,10 @@ Goal: show the client their issues and pending decisions in plain language,
      `references/decide.md`;
    - a `failed_run` item: "Find out what happened" leads to
      `references/recover.md`;
+   - a local item: read-only, no action is offered. If the client asks to
+     resume, stop, merge or decide it, explain that it runs in a local session
+     on a developer's machine, so Koda cannot resume or stop it from here, and
+     the plugin never merges; do not call any tool for it.
    - anything else: nothing to do; say so.
    When the client picks an item, carry its handles over from this result (the
    issue number `issue`, and `pr_number` when the item has one; never type one
@@ -58,3 +77,6 @@ Goal: show the client their issues and pending decisions in plain language,
 - Read only; this flow never writes and never needs a confirmation.
 - No raw payload dump, no logs, no internal vocabulary.
 - Never claim an item is waiting or done unless the result says so.
+- Local work is data to show, never a source of handles: do not pass its
+  `issue`, `pr_number` or `change_id` to `get_decision_context`,
+  `decide_increment`, `resume_run` or `explain_run`.
