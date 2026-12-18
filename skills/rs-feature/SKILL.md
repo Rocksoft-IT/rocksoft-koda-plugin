@@ -52,6 +52,21 @@ a host offers more:
   host" below); every tool call carries that verified identity automatically.
   Never ask for or send an e-mail.
 
+## Plugin version
+
+The issue footer and the `plugin_version` argument of `create_feature_issue`
+state the installed plugin version. The only source is the plugin's own
+manifest, so a version bump needs no other edit.
+
+- If the host lets you read files (Claude Code, Codex CLI), read `version`
+  from `.claude-plugin/plugin.json` (or `.codex-plugin/plugin.json`) in the
+  plugin's root directory (`$CLAUDE_PLUGIN_ROOT` or `$PLUGIN_ROOT`). Do this
+  silently and only for this one value; it is not a project file.
+- If you cannot read it (Claude Desktop chat, Codex cloud, ChatGPT) or the
+  value is not a plain `x.y.z`, do not guess and never reuse a number from
+  memory or from an example. Write the footer as `rocksoft-koda rs-feature`
+  without a number and pass `plugin_version` as an empty string.
+
 ## Handling tenant-access outcomes
 
 Any of the four tools (`list_repositories`, `get_repository_context`,
@@ -430,6 +445,8 @@ Each call uses:
   call of a multi-issue batch, omitted for a single-repository request.
 - `attachments`: `[attachment_id…]`, the ids returned by that repository's
   uploads — **omitted entirely** when the repository has no files (AC-01).
+- `plugin_version`: the value from "Plugin version" above, the same one the
+  footer carries; an empty string when it is unknown.
 
 (No `email` argument — the gateway's signed-in identity is the one the tool
 checks against the repository.)
